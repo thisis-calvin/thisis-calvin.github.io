@@ -3,87 +3,73 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>calvin · bringing builders together</title>
-  <meta name="description" content="Calvin brings builders together: ETHIndia at Devfolio, ETHGlobal events across three continents, and Devcon at the Ethereum Foundation.">
-  <meta property="og:title" content="calvin · bringing builders together">
-  <meta property="og:description" content="Hackathons, conferences and gatherings for the Ethereum community, from Bengaluru to Brussels to Mumbai.">
+  <title>calvin</title>
+  <meta name="description" content="Calvin is on the Devcon team at the Ethereum Foundation. Previously ETHGlobal and Devfolio.">
+  <meta property="og:title" content="calvin">
+  <meta property="og:description" content="On the Devcon team at the Ethereum Foundation. Previously ETHGlobal and Devfolio.">
   <meta property="og:image" content="https://thisis-calvin.github.io/assets/og-image.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../assets/icon.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="nav">
-    <a class="nav-name" href="#top">calvin</a>
-    <nav>
-      <a href="#map">map</a>
-      <a href="#devfolio">devfolio</a>
-      <a href="#ethglobal">ethglobal</a>
-      <a href="#devcon">devcon</a>
-      <a href="#photos">photos</a>
-      <a href="#contact">contact</a>
+  <header class="top">
+    <nav class="links">
+      <a class="me" href="https://x.com/thisiscalvin_" target="_blank" rel="noopener">
+        <img src="../assets/avatar.png" alt="" width="28" height="28">@thisiscalvin_
+      </a>
+      <a class="strong" href="https://devcon.org/" target="_blank" rel="noopener">devcon</a>
+      <a href="https://ethglobal.com/" target="_blank" rel="noopener">ethglobal</a>
+      <a href="https://devfolio.co/" target="_blank" rel="noopener">devfolio</a>
     </nav>
+    <div class="email">
+      <span id="email">calvinjojis@gmail.com</span>
+      <button id="copy" type="button">copy</button>
+    </div>
   </header>
 
-  <main id="top">
-    <section class="hero">
-      <div class="hero-text">
-        <p class="eyebrow mono">calvin joji · events &amp; community</p>
-        <h1 id="headline"></h1>
-        <p class="lede" id="intro"></p>
-      </div>
-      <div class="collage" id="collage" aria-label="Moments from past events"></div>
-    </section>
-
-    <section class="map-section" id="map">
-      <div class="section-head">
-        <p class="eyebrow mono">where i've worked</p>
-        <h2>ALL OVER THE MAP.</h2>
-      </div>
-      <div class="map" id="map-canvas">
-        <img class="map-dots" src="assets/world-dots.svg" alt="">
-        <svg class="map-route" viewBox="0 0 360 138" preserveAspectRatio="none" aria-hidden="true"><path id="route"/></svg>
-        <div class="map-pins" id="pins"></div>
-      </div>
-      <ol class="map-list mono" id="map-list"></ol>
-    </section>
-
-    <div id="chapters"></div>
-
-    <section class="photos" id="photos">
-      <div class="section-head">
-        <p class="eyebrow mono">field notes</p>
-        <h2>PHOTOS FROM THE ROAD.</h2>
-      </div>
-      <div class="filters mono" id="filters" role="toolbar" aria-label="Filter photos"></div>
-      <div class="wall" id="wall"></div>
-    </section>
+  <main class="stage">
+    <div class="strip" id="strip" aria-label="Photos from past events">
+      <ul class="track" id="track"></ul>
+    </div>
   </main>
 
-  <footer class="footer" id="contact">
-    <div class="footer-grid">
-      <div>
-        <h2>SAY HI.</h2>
-        <p class="lede">if you're into building cool stuff with good people, we'll get along.</p>
-        <ul class="contact mono" id="contact-links"></ul>
-      </div>
-      <div>
-        <p class="eyebrow mono">songs i found on the side of the road</p>
-        <iframe class="spotify" id="spotify" title="Spotify playlist" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
-      </div>
-    </div>
-    <p class="before mono" id="before"></p>
+  <footer class="bottom">
+    <p class="bio">
+      Currently on the <a href="https://devcon.org/" target="_blank" rel="noopener">Devcon</a> team at the Ethereum Foundation.<br>
+      Previously grew Ethereum's builder community at <a href="https://ethglobal.com/" target="_blank" rel="noopener">ETHGlobal</a>
+      and <a href="https://devfolio.co/" target="_blank" rel="noopener">Devfolio</a>,<br>
+      running hackathons from Bengaluru to Brussels to New York.
+    </p>
+    <p class="hi">
+      Say hi via <a href="https://x.com/thisiscalvin_" target="_blank" rel="noopener">x</a>,
+      <a href="https://farcaster.xyz/thisiscalvin" target="_blank" rel="noopener">farcaster</a> or
+      <a href="mailto:calvinjojis@gmail.com">email</a>
+    </p>
   </footer>
 
-  <div class="lightbox" id="lightbox" hidden>
-    <button class="lightbox-close" aria-label="Close">×</button>
-    <figure><img alt=""><figcaption class="mono"></figcaption></figure>
-  </div>
-
-  <script src="data.js"></script>
+  <script>
+    /*
+      The photo strip. Add or remove events here.
+      image: a file in next/photos/ (e.g. "photos/devcon-stage.jpg"),
+             or "yt:VIDEO_ID" to use that YouTube video's thumbnail.
+      link:  optional, opens when the photo is clicked.
+    */
+    const PHOTOS = [
+      { image: "yt:MVJNB3Q9HA0", label: "ETHGlobal Cannes · 2025", link: "https://www.youtube.com/watch?v=MVJNB3Q9HA0" },
+      { image: "yt:S_KxidUhO7w", label: "ETHIndia, Bengaluru · 2023", link: "https://www.youtube.com/watch?v=S_KxidUhO7w" },
+      { image: "yt:WYS4V181S7g", label: "ETHGlobal Bangkok · 2024", link: "https://www.youtube.com/watch?v=WYS4V181S7g" },
+      { image: "yt:cmWCH391jZM", label: "ETHGlobal New York · 2025", link: "https://www.youtube.com/watch?v=cmWCH391jZM" },
+      { image: "yt:Be1HQb4goco", label: "ETHGlobal Brussels · 2024", link: "https://www.youtube.com/watch?v=Be1HQb4goco" },
+      { image: "yt:pZ_m3o7EgA4", label: "ETHGlobal Taipei · 2025", link: "https://www.youtube.com/watch?v=pZ_m3o7EgA4" },
+      { image: "yt:V-3QRspj4jw", label: "ETHGlobal San Francisco · 2024", link: "https://www.youtube.com/watch?v=V-3QRspj4jw" },
+      { image: "yt:Ouml0A3UmLY", label: "Pragma Denver · 2025", link: "https://www.youtube.com/watch?v=Ouml0A3UmLY" },
+      { image: "yt:rWc1X9yA-wU", label: "ETHIndia, Bengaluru · 2022", link: "https://www.youtube.com/watch?v=rWc1X9yA-wU" },
+    ];
+  </script>
   <script src="main.js"></script>
 </body>
 </html>

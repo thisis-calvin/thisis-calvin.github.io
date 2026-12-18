@@ -22,4 +22,4 @@ Then open http://localhost:8000.
 ## Redesign preview
 
 The redesigned site is being built in `next/` and is live as a preview at `/next/`.
-All of its content lives in `next/data.js`; own photos go in `next/photos/`.
+The photo strip is the `PHOTOS` list at the bottom of `next/index.html`; own photos go in `next/photos/`.

@@ -1,4 +1,4 @@
-Put your own photos here (JPG or WebP, about 2000px on the long side is plenty).
-Then add a line for each one to the `photos` list in `../data.js`, e.g.
+Put your own event photos here (square-ish, around 1000px is plenty).
+Then list each one in the PHOTOS list at the bottom of ../index.html, e.g.
 
-    { image: "photos/devcon-stage.jpg", caption: "Opening day", city: "Mumbai", chapter: "devcon", year: 2026 },
+    { image: "photos/devcon-mumbai.jpg", label: "Devcon 8, Mumbai · 2026" },
