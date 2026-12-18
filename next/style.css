@@ -1,76 +1,83 @@
 :root {
   --bg: #f6f5f2;
   --ink: #17171a;
-  --muted: #84838a;
+  --muted: #8a8990;
   --pill: #ffffff;
-  --tile: 240px;
+  --h: 200px;      /* photo height */
+  --h-big: 262px;  /* photo height on hover */
   --gap: 14px;
   --pad: clamp(20px, 3.4vw, 56px);
+  --ease: cubic-bezier(.22, .8, .24, 1);
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; }
 body {
-  min-height: 100svh; display: grid; grid-template-rows: auto 1fr auto;
+  min-height: 100svh; display: grid; grid-template-rows: auto 1fr auto; grid-template-columns: minmax(0, 1fr);
   background: var(--bg); color: var(--muted);
   font: 18px/1.6 "Inter", system-ui, sans-serif; letter-spacing: -0.01em;
   -webkit-font-smoothing: antialiased;
 }
 a { color: var(--muted); text-decoration: none; transition: color .2s; }
-a:hover, a.strong, .bio a, .hi a { color: var(--ink); }
+a:hover, a[aria-current], .bio a, .hi a { color: var(--ink); }
 .bio a:hover, .hi a:hover { text-decoration: underline; text-underline-offset: 3px; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
 
 /* Top bar */
-.top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: var(--pad) var(--pad) 0; }
-.links { display: flex; align-items: center; gap: clamp(14px, 1.8vw, 26px); flex-wrap: wrap; }
-.me { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: var(--pad) var(--pad) 0; position: relative; z-index: 2; }
+.links { display: flex; align-items: center; gap: clamp(14px, 1.8vw, 26px); }
+.me { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); margin-right: 4px; }
 .me img { border-radius: 6px; object-fit: cover; }
 .email { display: flex; align-items: center; gap: 12px; background: var(--pill); padding: 6px 8px 6px 16px; border-radius: 999px; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
 .email button { font: inherit; color: var(--ink); background: none; border: 0; padding: 2px 8px; cursor: pointer; border-radius: 999px; min-width: 64px; }
 .email button:hover { background: var(--bg); }
 
 /* Photo strip */
-.stage { display: flex; align-items: center; overflow: hidden; }
-.strip {
-  width: 100%; overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 70%, transparent 98%);
-          mask-image: linear-gradient(90deg, transparent, #000 6%, #000 70%, transparent 98%);
+.stage { min-width: 0; display: flex; align-items: center; min-height: calc(var(--h-big) + 80px); }
+.strip { width: 100%; height: calc(var(--h-big) + 20px); display: flex; align-items: center; overflow: hidden; }
+.track {
+  display: flex; align-items: center; gap: var(--gap); margin: 0; list-style: none;
+  padding: 0 var(--pad); will-change: transform;
 }
-.track { display: flex; gap: var(--gap); width: max-content; margin: 0; padding: 0; list-style: none; animation: drift var(--duration, 60s) linear infinite; }
-.strip:hover .track { animation-play-state: paused; }
-@keyframes drift { to { transform: translateX(calc(-50% - var(--gap) / 2)); } }
-.tile { flex: none; width: var(--tile); aspect-ratio: 1; }
-.tile a { position: relative; display: block; width: 100%; height: 100%; overflow: hidden; border-radius: 4px; background: #e9e8e4; }
-.tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1), filter .4s; }
-.tile a:hover img { transform: scale(1.04); }
-/* hqdefault thumbnails have black bars baked in; zoom past them. */
+.strip.moving .track { padding: 0; }
+.tile {
+  flex: none; height: var(--h); width: calc(var(--h) * var(--r));
+  transition: height .55s var(--ease), width .55s var(--ease);
+}
+.tile.grow { height: var(--h-big); width: calc(var(--h-big) * var(--r)); }
+.tile a { position: relative; display: block; width: 100%; height: 100%; overflow: hidden; border-radius: 3px; background: #e9e8e4; }
+.tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .tile img.hq { transform: scale(1.34); }
-.tile a:hover img.hq { transform: scale(1.38); }
+.ph { width: 100%; height: 100%; background: radial-gradient(#d6d4ce 1px, transparent 1.3px) 0 0 / 9px 9px, #ecebe7; }
 .tile span {
-  position: absolute; left: 10px; bottom: 10px; padding: 4px 9px; border-radius: 999px;
-  background: rgba(255,255,255,.92); color: var(--ink); font-size: 12px; line-height: 1.4;
+  position: absolute; left: 10px; bottom: 10px; padding: 4px 10px; border-radius: 999px;
+  background: rgba(255,255,255,.94); color: var(--ink); font-size: 12px; line-height: 1.4; white-space: nowrap;
   opacity: 0; transform: translateY(4px); transition: opacity .25s, transform .25s;
 }
-.tile a:hover span, .tile a:focus-visible span { opacity: 1; transform: none; }
+.tile.grow span, .tile a:focus-visible span { opacity: 1; transform: none; }
 
 /* Bottom */
 .bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; padding: 0 var(--pad) var(--pad); }
 .bio, .hi { margin: 0; }
-.hi { text-align: right; }
+.bio { max-width: 780px; }
+.bio .todo { font-style: italic; }
+.hi { text-align: right; white-space: nowrap; }
+
+/* Switching between views */
+.strip, .bio { transition: opacity .32s ease, filter .32s ease; }
+body.out .strip, body.out .bio { opacity: 0; filter: blur(8px); }
 
 @media (max-width: 720px) {
-  :root { --tile: 170px; --gap: 10px; }
+  :root { --h: 150px; --h-big: 150px; --gap: 10px; }
   body { font-size: 16px; }
-  .links { gap: 12px; font-size: 15px; flex-wrap: nowrap; }
+  .links { gap: 12px; font-size: 15px; }
   .me { gap: 8px; }
   .top { flex-direction: column; align-items: flex-start; }
   .bottom { flex-direction: column; align-items: flex-start; }
   .bio br { display: none; }
   .hi { text-align: left; }
-  .strip { -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 88%, transparent); }
-  .stage { padding: 40px 0; }
+  .strip:not(.moving) { overflow-x: auto; scrollbar-width: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .track { animation: none; }
   .strip { overflow-x: auto; }
+  .strip, .bio, .tile { transition: none; }
 }

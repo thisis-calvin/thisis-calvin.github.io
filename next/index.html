@@ -13,17 +13,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <header class="top">
-    <nav class="links">
-      <a class="me" href="https://x.com/thisiscalvin_" target="_blank" rel="noopener">
+    <nav class="links" id="nav">
+      <a class="me" href="#" data-view="home">
         <img src="../assets/avatar.png" alt="" width="28" height="28">@thisiscalvin_
       </a>
-      <a class="strong" href="https://devcon.org/" target="_blank" rel="noopener">devcon</a>
-      <a href="https://ethglobal.com/" target="_blank" rel="noopener">ethglobal</a>
-      <a href="https://devfolio.co/" target="_blank" rel="noopener">devfolio</a>
+      <a href="#devcon" data-view="devcon">devcon</a>
+      <a href="#ethglobal" data-view="ethglobal">ethglobal</a>
+      <a href="#devfolio" data-view="devfolio">devfolio</a>
     </nav>
     <div class="email">
       <span id="email">calvinjojis@gmail.com</span>
@@ -31,19 +31,14 @@
     </div>
   </header>
 
-  <main class="stage">
-    <div class="strip" id="strip" aria-label="Photos from past events">
+  <main class="stage" id="stage">
+    <div class="strip" id="strip" aria-label="Photos">
       <ul class="track" id="track"></ul>
     </div>
   </main>
 
   <footer class="bottom">
-    <p class="bio">
-      Currently on the <a href="https://devcon.org/" target="_blank" rel="noopener">Devcon</a> team at the Ethereum Foundation.<br>
-      Previously grew Ethereum's builder community at <a href="https://ethglobal.com/" target="_blank" rel="noopener">ETHGlobal</a>
-      and <a href="https://devfolio.co/" target="_blank" rel="noopener">Devfolio</a>,<br>
-      running hackathons from Bengaluru to Brussels to New York.
-    </p>
+    <div class="bio" id="bio" aria-live="polite"></div>
     <p class="hi">
       Say hi via <a href="https://x.com/thisiscalvin_" target="_blank" rel="noopener">x</a>,
       <a href="https://farcaster.xyz/thisiscalvin" target="_blank" rel="noopener">farcaster</a> or
@@ -53,23 +48,63 @@
 
   <script>
     /*
-      The photo strip. Add or remove events here.
-      image: a file in next/photos/ (e.g. "photos/devcon-stage.jpg"),
-             or "yt:VIDEO_ID" to use that YouTube video's thumbnail.
-      link:  optional, opens when the photo is clicked.
+      Everything on the page lives here.
+
+      Each view is one item in the top bar. "home" is the first page.
+        text:   the paragraph at the bottom left (HTML allowed, keep it short).
+        photos: the strip. Each photo has
+                  image  a file in next/photos/ (e.g. "photos/devcon-stage.jpg"),
+                         or "yt:VIDEO_ID" for that YouTube video's thumbnail,
+                         or "" for a blank placeholder tile.
+                  label  shown on hover.
+                  link   optional, opens on click.
+                  ratio  optional width / height, e.g. 1 for square, 0.8 for portrait. Default 4/3.
+        A view with more photos than fit on screen drifts right to left; otherwise it sits still.
     */
-    const PHOTOS = [
-      { image: "yt:MVJNB3Q9HA0", label: "ETHGlobal Cannes · 2025", link: "https://www.youtube.com/watch?v=MVJNB3Q9HA0" },
-      { image: "yt:S_KxidUhO7w", label: "ETHIndia, Bengaluru · 2023", link: "https://www.youtube.com/watch?v=S_KxidUhO7w" },
-      { image: "yt:WYS4V181S7g", label: "ETHGlobal Bangkok · 2024", link: "https://www.youtube.com/watch?v=WYS4V181S7g" },
-      { image: "yt:cmWCH391jZM", label: "ETHGlobal New York · 2025", link: "https://www.youtube.com/watch?v=cmWCH391jZM" },
-      { image: "yt:Be1HQb4goco", label: "ETHGlobal Brussels · 2024", link: "https://www.youtube.com/watch?v=Be1HQb4goco" },
-      { image: "yt:pZ_m3o7EgA4", label: "ETHGlobal Taipei · 2025", link: "https://www.youtube.com/watch?v=pZ_m3o7EgA4" },
-      { image: "yt:V-3QRspj4jw", label: "ETHGlobal San Francisco · 2024", link: "https://www.youtube.com/watch?v=V-3QRspj4jw" },
-      { image: "yt:Ouml0A3UmLY", label: "Pragma Denver · 2025", link: "https://www.youtube.com/watch?v=Ouml0A3UmLY" },
-      { image: "yt:rWc1X9yA-wU", label: "ETHIndia, Bengaluru · 2022", link: "https://www.youtube.com/watch?v=rWc1X9yA-wU" },
-    ];
+    const yt = (id) => `https://www.youtube.com/watch?v=${id}`;
+    const E = {
+      cannes:   { image: "yt:MVJNB3Q9HA0", label: "ETHGlobal Cannes · 2025", link: yt("MVJNB3Q9HA0") },
+      india23:  { image: "yt:S_KxidUhO7w", label: "ETHIndia, Bengaluru · 2023", link: yt("S_KxidUhO7w") },
+      bangkok:  { image: "yt:WYS4V181S7g", label: "ETHGlobal Bangkok · 2024", link: yt("WYS4V181S7g") },
+      newyork:  { image: "yt:cmWCH391jZM", label: "ETHGlobal New York · 2025", link: yt("cmWCH391jZM") },
+      brussels: { image: "yt:Be1HQb4goco", label: "ETHGlobal Brussels · 2024", link: yt("Be1HQb4goco") },
+      taipei:   { image: "yt:pZ_m3o7EgA4", label: "ETHGlobal Taipei · 2025", link: yt("pZ_m3o7EgA4") },
+      sf:       { image: "yt:V-3QRspj4jw", label: "ETHGlobal San Francisco · 2024", link: yt("V-3QRspj4jw") },
+      denver:   { image: "yt:Ouml0A3UmLY", label: "Pragma Denver · 2025", link: yt("Ouml0A3UmLY") },
+      india22:  { image: "yt:rWc1X9yA-wU", label: "ETHIndia, Bengaluru · 2022", link: yt("rWc1X9yA-wU") },
+    };
+
+    const VIEWS = {
+      home: {
+        text: `Currently on the <a href="#devcon" data-view="devcon">Devcon</a> team at the Ethereum Foundation.<br>
+               Previously grew Ethereum's builder community at <a href="#ethglobal" data-view="ethglobal">ETHGlobal</a>
+               and <a href="#devfolio" data-view="devfolio">Devfolio</a>,<br>
+               running hackathons from Bengaluru to Brussels to New York.`,
+        photos: [E.cannes, E.india23, E.bangkok, E.newyork, E.brussels, E.taipei, E.sf, E.denver, E.india22],
+      },
+      devcon: {
+        text: `Since May 2026 I've been on the Devcon team at the Ethereum Foundation.<br>
+               Devcon 8 brought Ethereum's builders to Jio World Centre, Mumbai, 3 to 6 November 2026.<br>
+               <span class="todo">More on my part in it soon.</span>`,
+        photos: [
+          { image: "", label: "Devcon 8 · Mumbai", link: "https://devcon.org/" },
+          { image: "", label: "Devcon 8 · Mumbai", link: "https://devcon.org/", ratio: 1 },
+          { image: "", label: "Devcon 8 · Mumbai", link: "https://devcon.org/" },
+        ],
+      },
+      ethglobal: {
+        text: `From April 2024 to March 2026 I worked on ETHGlobal's in-person events,<br>
+               hackathons across Europe, the US and Asia:<br>
+               Brussels, San Francisco, Bangkok, Denver, Taipei, Cannes and New York.`,
+        photos: [E.brussels, E.sf, E.bangkok, E.denver, E.taipei, E.cannes, E.newyork],
+      },
+      devfolio: {
+        text: `From August 2022 to May 2024 I was at Devfolio,<br>
+               growing India's builder community and running ETHIndia in Bengaluru.`,
+        photos: [E.india22, E.india23],
+      },
+    };
   </script>
-  <script src="main.js?v=2"></script>
+  <script src="main.js?v=3"></script>
 </body>
 </html>

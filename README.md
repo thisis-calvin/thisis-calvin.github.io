@@ -22,4 +22,4 @@ Then open http://localhost:8000.
 ## Redesign preview
 
 The redesigned site is being built in `next/` and is live as a preview at `/next/`.
-The photo strip is the `PHOTOS` list at the bottom of `next/index.html`; own photos go in `next/photos/`.
+Each top-bar page (home, devcon, ethglobal, devfolio) is an entry in `VIEWS` at the bottom of `next/index.html`: its photos and its text. Own photos go in `next/photos/`.
