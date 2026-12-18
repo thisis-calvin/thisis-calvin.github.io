@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>calvin · bringing builders together</title>
+  <meta name="description" content="Calvin brings builders together: ETHIndia at Devfolio, ETHGlobal events across three continents, and Devcon at the Ethereum Foundation.">
+  <meta property="og:title" content="calvin · bringing builders together">
+  <meta property="og:description" content="Hackathons, conferences and gatherings for the Ethereum community, from Bengaluru to Brussels to Mumbai.">
+  <meta property="og:image" content="https://thisis-calvin.github.io/assets/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/icon.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="nav-name" href="#top">calvin</a>
+    <nav>
+      <a href="#map">map</a>
+      <a href="#devfolio">devfolio</a>
+      <a href="#ethglobal">ethglobal</a>
+      <a href="#devcon">devcon</a>
+      <a href="#photos">photos</a>
+      <a href="#contact">contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-text">
+        <p class="eyebrow mono">calvin joji · events &amp; community</p>
+        <h1 id="headline"></h1>
+        <p class="lede" id="intro"></p>
+      </div>
+      <div class="collage" id="collage" aria-label="Moments from past events"></div>
+    </section>
+
+    <section class="map-section" id="map">
+      <div class="section-head">
+        <p class="eyebrow mono">where i've worked</p>
+        <h2>ALL OVER THE MAP.</h2>
+      </div>
+      <div class="map" id="map-canvas">
+        <img class="map-dots" src="assets/world-dots.svg" alt="">
+        <svg class="map-route" viewBox="0 0 360 138" preserveAspectRatio="none" aria-hidden="true"><path id="route"/></svg>
+        <div class="map-pins" id="pins"></div>
+      </div>
+      <ol class="map-list mono" id="map-list"></ol>
+    </section>
+
+    <div id="chapters"></div>
+
+    <section class="photos" id="photos">
+      <div class="section-head">
+        <p class="eyebrow mono">field notes</p>
+        <h2>PHOTOS FROM THE ROAD.</h2>
+      </div>
+      <div class="filters mono" id="filters" role="toolbar" aria-label="Filter photos"></div>
+      <div class="wall" id="wall"></div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contact">
+    <div class="footer-grid">
+      <div>
+        <h2>SAY HI.</h2>
+        <p class="lede">if you're into building cool stuff with good people, we'll get along.</p>
+        <ul class="contact mono" id="contact-links"></ul>
+      </div>
+      <div>
+        <p class="eyebrow mono">songs i found on the side of the road</p>
+        <iframe class="spotify" id="spotify" title="Spotify playlist" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+      </div>
+    </div>
+    <p class="before mono" id="before"></p>
+  </footer>
+
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lightbox-close" aria-label="Close">×</button>
+    <figure><img alt=""><figcaption class="mono"></figcaption></figure>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

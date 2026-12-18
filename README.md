@@ -18,3 +18,8 @@ python3 -m http.server 8000
 ```
 
 Then open http://localhost:8000.
+
+## Redesign preview
+
+The redesigned site is being built in `next/` and is live as a preview at `/next/`.
+All of its content lives in `next/data.js`; own photos go in `next/photos/`.
