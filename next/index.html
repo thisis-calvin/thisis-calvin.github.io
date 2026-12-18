@@ -13,13 +13,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
   <header class="top">
     <nav class="links" id="nav">
       <a class="me" href="#" data-view="home">
-        <img src="../assets/avatar.png" alt="" width="28" height="28">@thisiscalvin_
+        <img src="../assets/avatar.png?v=2" alt="" width="28" height="28">@thisiscalvin_
       </a>
       <a href="#devcon" data-view="devcon">devcon</a>
       <a href="#ethglobal" data-view="ethglobal">ethglobal</a>
@@ -69,9 +69,12 @@
       india23:  { image: "yt:S_KxidUhO7w", label: "ETHIndia, Bengaluru · 2023", link: yt("S_KxidUhO7w") },
       bangkok:  { image: "yt:WYS4V181S7g", label: "ETHGlobal Bangkok · 2024", link: yt("WYS4V181S7g") },
       newyork:  { image: "yt:cmWCH391jZM", label: "ETHGlobal New York · 2025", link: yt("cmWCH391jZM") },
-      brussels: { image: "yt:Be1HQb4goco", label: "ETHGlobal Brussels · 2024", link: yt("Be1HQb4goco") },
+      brussels: { image: "photos/ethglobal-brussels.jpg", ratio: 3 / 2, label: "ETHGlobal Brussels · 2024", link: yt("Be1HQb4goco") },
       taipei:   { image: "yt:pZ_m3o7EgA4", label: "ETHGlobal Taipei · 2025", link: yt("pZ_m3o7EgA4") },
-      sf:       { image: "yt:V-3QRspj4jw", label: "ETHGlobal San Francisco · 2024", link: yt("V-3QRspj4jw") },
+      sf:       { image: "photos/ethglobal-san-francisco.jpg", ratio: 3 / 2, label: "ETHGlobal San Francisco · 2024", link: yt("V-3QRspj4jw") },
+      singapore:{ image: "yt:5VOUsAglDcg", label: "ETHGlobal Singapore · 2024", link: yt("5VOUsAglDcg") },
+      zcash:    { image: "photos/zcash-hackathon.jpg", ratio: 0.8, label: "Zcash Hackathon · 2026", link: "https://x.com/joinwebzero/status/2120532578591740256" },
+      hyperliquid: { image: "photos/hyperliquid-india.jpg", ratio: 0.75, label: "Hyperliquid India · Hack + After Party · 2026", link: "https://x.com/Hyperliquid_In/status/2122313053249388581" },
       denver:   { image: "yt:Ouml0A3UmLY", label: "Pragma Denver · 2025", link: yt("Ouml0A3UmLY") },
       india22:  { image: "yt:rWc1X9yA-wU", label: "ETHIndia, Bengaluru · 2022", link: yt("rWc1X9yA-wU") },
     };
@@ -79,8 +82,11 @@
     const VIEWS = {
       home: {
         text: `Produced complex events across Asia Pacific, Europe and North America<br>
-               for Ethereum Foundation, ETHGlobal and Devfolio, with 30,000+ attendees.`,
-        photos: [E.cannes, E.india23, E.bangkok, E.newyork, E.brussels, E.taipei, E.sf, E.denver, E.india22],
+               for <a href="https://ethereum.foundation/" target="_blank" rel="noopener">Ethereum Foundation</a>,
+               <a href="https://ethglobal.com/" target="_blank" rel="noopener">ETHGlobal</a> and
+               <a href="https://devfolio.co/" target="_blank" rel="noopener">Devfolio</a>, with 30,000+ attendees.`,
+        // Mixed so the ETHGlobal events don't all sit together.
+        photos: [E.cannes, E.zcash, E.brussels, E.taipei, E.india23, E.sf, E.denver, E.hyperliquid, E.singapore, E.newyork, E.india22, E.bangkok],
       },
       devcon: {
         text: `Since May 2026 I've been on the Devcon team at the Ethereum Foundation.<br>
@@ -95,8 +101,8 @@
       ethglobal: {
         text: `From April 2024 to March 2026 I worked on ETHGlobal's in-person events,<br>
                hackathons across Europe, the US and Asia:<br>
-               Brussels, San Francisco, Bangkok, Denver, Taipei, Cannes and New York.`,
-        photos: [E.brussels, E.sf, E.bangkok, E.denver, E.taipei, E.cannes, E.newyork],
+               Brussels, Singapore, San Francisco, Bangkok, Denver, Taipei, Cannes and New York.`,
+        photos: [E.brussels, E.singapore, E.sf, E.bangkok, E.denver, E.taipei, E.cannes, E.newyork],
       },
       devfolio: {
         text: `From August 2022 to May 2024 I was at Devfolio,<br>
@@ -117,6 +123,6 @@
       },
     };
   </script>
-  <script src="main.js?v=6"></script>
+  <script src="main.js?v=7"></script>
 </body>
 </html>
