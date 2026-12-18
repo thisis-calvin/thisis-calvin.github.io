@@ -60,7 +60,9 @@ a:hover, a[aria-current], .bio a, .hi a { color: var(--ink); }
 .bio, .hi { margin: 0; }
 .bio { max-width: 780px; }
 .bio .todo { font-style: italic; }
-.hi { text-align: right; white-space: nowrap; }
+.bio { font-size: 15px; line-height: 1.7; }
+.bio .cities { color: #b0afb5; letter-spacing: 0; }
+.hi { text-align: right; white-space: nowrap; font-size: 15px; }
 
 /* Switching between views */
 .strip, .bio { transition: opacity .32s ease, filter .32s ease; }
@@ -73,7 +75,6 @@ body.out .strip, body.out .bio { opacity: 0; filter: blur(8px); }
   .me { gap: 8px; }
   .top { flex-direction: column; align-items: flex-start; }
   .bottom { flex-direction: column; align-items: flex-start; }
-  .bio br { display: none; }
   .hi { text-align: left; }
   .strip:not(.moving) { overflow-x: auto; scrollbar-width: none; }
 }
