@@ -19,7 +19,7 @@
   // ---------- Rendering ----------
   const tile = (p, i, copy) => `
     <li class="tile" data-i="${i}" style="--r:${p.ratio || 4 / 3}"${copy ? ' aria-hidden="true"' : ""}>
-      <a href="${esc(p.link || "#")}" target="_blank" rel="noopener"${copy ? ' tabindex="-1"' : ""}>
+      <a ${p.link ? `href="${esc(p.link)}" target="_blank" rel="noopener"` : ""}${copy ? ' tabindex="-1"' : ""}>
         ${p.image ? `<img src="${esc(src(p.image))}" alt="${copy ? "" : esc(p.label)}" decoding="async">` : `<div class="ph"></div>`}
         <span>${esc(p.label)}</span>
       </a>
@@ -34,7 +34,7 @@
     hovered = -1;
     // Does one set overflow the screen? Then loop it; otherwise let it sit still.
     const setW = track.scrollWidth;
-    moving = !still && setW > strip.clientWidth * 0.82;
+    moving = !still && !VIEWS[current].still && setW > strip.clientWidth * 0.82;
     strip.classList.toggle("moving", moving);
     if (moving) {
       const copies = Math.max(2, Math.ceil(strip.clientWidth / setW) + 1);

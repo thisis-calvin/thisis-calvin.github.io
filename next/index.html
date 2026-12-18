@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
   <header class="top">
@@ -24,6 +24,7 @@
       <a href="#devcon" data-view="devcon">devcon</a>
       <a href="#ethglobal" data-view="ethglobal">ethglobal</a>
       <a href="#devfolio" data-view="devfolio">devfolio</a>
+      <a href="#memo" data-view="memo">memo</a>
     </nav>
     <div class="email">
       <span id="email">calvinjojis@gmail.com</span>
@@ -40,8 +41,8 @@
   <footer class="bottom">
     <div class="bio" id="bio" aria-live="polite"></div>
     <p class="hi">
-      Say hi via <a href="https://x.com/thisiscalvin_" target="_blank" rel="noopener">x</a>,
-      <a href="https://farcaster.xyz/thisiscalvin" target="_blank" rel="noopener">farcaster</a> or
+      Hi via <a href="https://x.com/thisiscalvin_" target="_blank" rel="noopener">x</a>,
+      <a href="https://letterboxd.com/" target="_blank" rel="noopener">letterboxd</a> or
       <a href="mailto:calvinjojis@gmail.com">email</a>
     </p>
   </footer>
@@ -60,6 +61,7 @@
                   link   optional, opens on click.
                   ratio  optional width / height, e.g. 1 for square, 0.8 for portrait. Default 4/3.
         A view with more photos than fit on screen drifts right to left; otherwise it sits still.
+        still: true keeps a view's photos in place even when they don't all fit.
     */
     const yt = (id) => `https://www.youtube.com/watch?v=${id}`;
     const E = {
@@ -76,8 +78,8 @@
 
     const VIEWS = {
       home: {
-        text: `The planning, the production, and the small details people remember.<br>
-               Conferences, summits, hackathons and hacker houses for 30,000+ attendees in 12+ cities globally.`,
+        text: `Produced complex events across Asia Pacific, Europe and North America<br>
+               for Ethereum Foundation, ETHGlobal and Devfolio, with 30,000+ attendees.`,
         photos: [E.cannes, E.india23, E.bangkok, E.newyork, E.brussels, E.taipei, E.sf, E.denver, E.india22],
       },
       devcon: {
@@ -101,8 +103,20 @@
                growing India's builder community and running ETHIndia in Bengaluru.`,
         photos: [E.india22, E.india23],
       },
+      memo: {
+        still: true,
+        text: `i work across continents, collect way too many airport stamps,<br>
+               and somehow still get excited every time humans come together to make things.`,
+        photos: [
+          { image: "", label: "photo" },
+          { image: "", label: "photo" },
+          { image: "", label: "photo" },
+          { image: "", label: "photo" },
+          { image: "", label: "photo" },
+        ],
+      },
     };
   </script>
-  <script src="main.js?v=5"></script>
+  <script src="main.js?v=6"></script>
 </body>
 </html>

@@ -71,11 +71,12 @@ body.out .strip, body.out .bio { opacity: 0; filter: blur(8px); }
 @media (max-width: 720px) {
   :root { --h: 150px; --h-big: 150px; --gap: 10px; }
   body { font-size: 16px; }
-  .links { gap: 12px; font-size: 15px; }
+  .links { gap: 6px 12px; font-size: 15px; flex-wrap: wrap; }
   .me { gap: 8px; }
   .top { flex-direction: column; align-items: flex-start; }
   .bottom { flex-direction: column; align-items: flex-start; }
   .hi { text-align: left; }
+  .bio br { display: none; }
   .strip:not(.moving) { overflow-x: auto; scrollbar-width: none; }
 }
 @media (prefers-reduced-motion: reduce) {
