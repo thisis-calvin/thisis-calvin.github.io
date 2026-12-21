@@ -119,6 +119,9 @@ body.out .strip, body.out .bio { opacity: 0; filter: blur(8px); }
   .strip.grid .tile { margin: 0; }
   .strip.grid .tile { grid-column: auto; aspect-ratio: 1.2; }
   .strip.grid .tile.video { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 16 / 9; }
+  .tile.video .sound, .tile.video .watch { bottom: 8px; padding: 4px 9px; font-size: 11px; }
+  .tile.video .sound { right: 8px; }
+  .tile.video .watch { left: 8px; max-width: calc(100% - 100px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 }
 @media (prefers-reduced-motion: reduce) {
   .strip { overflow-x: auto; }
