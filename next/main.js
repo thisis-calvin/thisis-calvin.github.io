@@ -49,10 +49,14 @@
     hovered = -1;
     track.innerHTML = (v ? videoTile(v) : "") + photos.map((p, i) => tile(p, i, false)).join("");
     // Four photos flank the video; the rest split the bottom row evenly (the grid has 60 columns).
-    const rest = Math.max(1, photos.length - 4);
-    const span = Math.floor(60 / rest);
+    // Without a video, the photos sit in rows of three.
+    const flank = v ? 4 : 0;
+    const rest = Math.max(1, photos.length - flank);
+    const span = v ? Math.floor(60 / rest) : 20;
     track.querySelectorAll(".tile:not(.video)").forEach((el, i) => {
-      if (i >= 4) { el.style.setProperty("--span", span); el.style.setProperty("--ar", `${span / 10}`); }
+      if (i >= flank) { el.style.setProperty("--span", span); el.style.setProperty("--ar", v ? `${span / 10}` : "1.5"); }
+      const pos = photos[i] && photos[i].position;
+      if (pos) el.querySelector("img").style.objectPosition = pos;
     });
     for (const el of track.children) { el.style.opacity = ""; el.style.filter = ""; }
     // YouTube may switch captions on by itself: ask the player to report its state,
