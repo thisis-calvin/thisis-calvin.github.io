@@ -66,7 +66,7 @@ body.about-page {
 @media (max-width: 720px) {
   .copy h1 { margin-bottom: 28px; font-size: clamp(30px, 9.4vw, 44px); }
   .copy p { font-size: 16px; }
-  .polaroid { width: calc(50% - 10px); padding: 8px 8px 0; }
+  .polaroid, .row .polaroid { width: calc(50% - 10px); padding: 8px 8px 0; }
   .polaroid figcaption { font-size: 12px; padding: 8px 2px 12px; }
   .rules { grid-template-columns: 1fr; margin: 56px auto 72px; padding: 0; }
   .rules h2, .rules ul { grid-column: 1; }
