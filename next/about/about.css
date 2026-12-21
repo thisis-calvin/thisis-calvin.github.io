@@ -8,7 +8,7 @@ body.about-page {
 .about { position: relative; padding: 0 var(--pad); }
 
 /* Intro: headline and story in the middle, polaroids around it */
-.intro { position: relative; padding-top: 120px; }
+.intro { position: relative; padding-top: 120px; min-height: calc(800px + 17vw); }
 .copy { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; }
 .copy h1 {
   margin: 0 0 40px; color: var(--ink);
@@ -57,7 +57,7 @@ body.about-page {
 
 /* Narrower screens: polaroids leave the margins and sit in a row under the story */
 @media (max-width: 1280px) {
-  .intro { padding-top: 64px; display: flex; flex-direction: column; }
+  .intro { padding-top: 64px; display: flex; flex-direction: column; min-height: 0; }
   .copy { order: 1; }
   .polaroids, .row { order: 2; position: static; display: flex; flex-wrap: wrap; justify-content: center; gap: 28px 20px; margin-top: 48px; }
   .row { order: 3; margin-top: 28px; }
