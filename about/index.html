@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta name="robots" content="noindex">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>about · calvin</title>
@@ -13,8 +14,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css?v=8">
-  <link rel="stylesheet" href="about.css?v=2">
+  <link rel="stylesheet" href="../style.css?v=14">
+  <link rel="stylesheet" href="about.css?v=12">
 </head>
 <body class="about-page">
   <header class="top">
@@ -25,7 +26,6 @@
       <a href="../#devcon">devcon</a>
       <a href="../#ethglobal">ethglobal</a>
       <a href="../#devfolio">devfolio</a>
-      <a href="../#memo">memo</a>
       <a href="./" aria-current="page">about</a>
     </nav>
     <div class="email">
@@ -42,48 +42,49 @@
   <main class="about">
     <section class="intro">
       <div class="polaroids" aria-hidden="false">
-        <figure class="polaroid" style="--x:4%; --y:60px; --rot:-3deg">
+        <figure class="polaroid" style="--x:4%; --y:40px; --rot:-3deg">
           <img src="../assets/avatar.png?v=2" alt="Calvin in a helmet and sunglasses on a mountain road in Ladakh, prayer flags overhead">
-          <figcaption>ladakh, the long way round</figcaption>
+          <figcaption>biking at 12k+ ft above sea level</figcaption>
         </figure>
-        <figure class="polaroid" style="--x:6%; --y:520px; --rot:2deg">
-          <img src="../photos/ethindia-2022.jpg" alt="The ETHIndia 2022 main stage in Bengaluru">
-          <figcaption>ethindia 2022, where it started</figcaption>
+        <figure class="polaroid" style="--x:7%; --y:400px; --rot:2deg">
+          <img src="../photos/about-marathon.jpg" alt="Runners in race bibs mid-marathon on a sunny street">
+          <figcaption>training for marathons</figcaption>
         </figure>
-        <figure class="polaroid" style="--x:79%; --y:30px; --rot:3deg">
-          <img src="../photos/ethglobal-taipei.jpg" alt="Red lanterns and a neon ETHGlobal Taipei sign over the crowd">
-          <figcaption>taipei, under the lanterns</figcaption>
+        <figure class="polaroid" style="--x:79%; --y:120px; --rot:3deg">
+          <img src="../photos/about-gallery.jpg" alt="Looking at a wall of printed photographs in a small gallery">
+          <figcaption>nerding out in art galleries</figcaption>
         </figure>
-        <figure class="polaroid" style="--x:77%; --y:480px; --rot:-2deg">
-          <img src="../photos/hyperliquid-india.jpg" alt="A glowing Hyperliquid India sign in a dark room">
-          <figcaption>hyperliquid india after party</figcaption>
+        <figure class="polaroid" style="--x:77%; --y:500px; --rot:-2.5deg">
+          <img src="../photos/about-gig.jpg" alt="A musician at a keyboard under orange stage lights and haze">
+          <figcaption>music, always</figcaption>
         </figure>
       </div>
 
       <div class="copy">
-        <h1>Producer<br>big rooms by day<br>details by night</h1>
+        <h1 class="sr-only">About Calvin</h1>
+        <p>I’m an operations generalist who has worn many hats: ops analyst at an investment bank, then a career transition into hosting events, which also led to me founding my own production banner, <a href="https://rasp.berry.productions/" target="_blank" rel="noopener">Raspberry Production</a>. No single title defines who I am, but the work underneath is always the same: I build the rooms where capable people meet, then make sure everything inside them actually works :)</p>
 
-        <p>I produce events for people who build things: hackathons, conferences, summits and hacker houses. So far that's 30,000+ attendees across Asia Pacific, Europe and North America, for Ethereum Foundation, ETHGlobal and Devfolio.</p>
+        <p>I was born and raised in Mumbai, India. During my time at university, I started hosting small-scale events, including collaborating with the NBA and hosting parties. Looking back, that’s where the knack for hosting events first showed up, long before it became my career.</p>
 
-        <p>I'm from Mumbai. I studied business management at Wilson College, then started out in operations at Morgan Stanley, working on trade settlement. It taught me that the work nobody sees is what keeps everything else standing.</p>
+        <p>Since then, I’ve hosted the world’s largest Ethereum hackathon and travelled across 13+ countries. In most of them, I was working or consulting for events, managing vendors, agencies, budgets, freight, customs, and volunteer pipelines of 50 to 100+ people per event.</p>
 
-        <p>In 2022 I joined Devfolio and ran ETHIndia in Bengaluru, two years in a row. That's where events became my work: thousands of builders in one place, and a long list of things that have to go right so they never have to think about any of it.</p>
+        <p>Right now, I’m dabbling in AI safety and exploring how I can contribute to the field. After years of building communities in Ethereum, I’m interested in how the same field-building work, bringing capable people into a space early, could help AI safety grow faster.</p>
 
-        <p>From 2024 to early 2026 I was at ETHGlobal, taking hackathons to Brussels, Singapore, San Francisco, Bangkok, Denver, Taipei, Cannes and New York. Then in 2026 I was the local production lead for Devcon in Mumbai with the Ethereum Foundation, bringing Ethereum's builders to my home city.</p>
-
-        <p>Now I'm independent and figuring out what comes next.</p>
-
-        <p>Outside work you'll find me in the mountains (Ladakh, most recently), logging films on <a href="https://letterboxd.com/thisiscalvin/" target="_blank" rel="noopener">Letterboxd</a>, or reading about robots and AI.</p>
+        <p>In my spare time, I love mixing music, nerding out in art galleries, watching films, training for marathons, slurping ramen, and learning Japanese.</p>
       </div>
 
       <div class="row">
         <figure class="polaroid" style="--rot:-2deg">
-          <img src="../photos/ethglobal-bangkok.jpg" alt="Stage lights over the ETHGlobal Bangkok venue">
-          <figcaption>bangkok, lights up</figcaption>
+          <img src="../photos/about-sunrise.jpg" style="object-position: 70% 50%" alt="Calvin at sunrise on a ridge above a sea of clouds">
+          <figcaption>above the clouds</figcaption>
         </figure>
-        <figure class="polaroid" style="--rot:2.5deg; --dy:40px">
-          <img src="../photos/zcash-hackathon.jpg" alt="Red neon lines over the Zcash hackathon floor">
-          <figcaption>zcash hackathon, 2026</figcaption>
+        <figure class="polaroid" style="--rot:1.5deg; --dy:20px">
+          <img src="../photos/about-noodles.jpg" alt="Bowls of noodles and chilli dishes on a wooden table">
+          <figcaption>slurping noodles</figcaption>
+        </figure>
+        <figure class="polaroid" style="--rot:-1.5deg; --dy:6px">
+          <img src="../photos/about-cat.jpg" style="object-position: 40% 80%" alt="An orange cat on a sofa looking up at an open window">
+          <figcaption>window watch</figcaption>
         </figure>
       </div>
     </section>
@@ -91,18 +92,21 @@
     <section class="rules">
       <h2>My dos</h2>
       <ul>
-        <li>Do sweat the small details people remember</li>
-        <li>Do plan for what goes wrong, not just what goes right</li>
-        <li>Do treat every vendor and volunteer as part of the team</li>
-        <li>Do walk the venue before the doors open</li>
-        <li>Do keep learning from every event</li>
+        <li>Do hold myself to a high bar, even when reality doesn't allow for it</li>
+        <li>Do seek out the people and places that let me do my best work</li>
+        <li>Do make time for young builders who need mentorship</li>
+        <li>Do choose carefully who I look up to and learn from</li>
+        <li>Do keep learning and improving</li>
+        <li>Do ask “why” on every project</li>
+        <li>Do protect my spark</li>
       </ul>
       <h2>My don'ts</h2>
       <ul>
-        <li>Don't let a guest feel lost</li>
-        <li>Don't promise what I can't deliver</li>
-        <li>Don't make the logistics the story</li>
-        <li>Don't stop at good enough</li>
+        <li>Don't gatekeep knowledge</li>
+        <li>Don't copy an idea just because it's cool</li>
+        <li>Don't create to chase clout</li>
+        <li>Don't work against my values</li>
+        <li>Don't quit before I try</li>
       </ul>
     </section>
   </main>
@@ -111,6 +115,7 @@
     <span></span>
     <p class="hi">
       Hi via <a href="https://x.com/thisiscalvin_" target="_blank" rel="noopener">x</a>,
+      <a href="https://www.linkedin.com/in/calvinjoji/" target="_blank" rel="noopener">linkedin</a>,
       <a href="https://letterboxd.com/thisiscalvin/" target="_blank" rel="noopener">letterboxd</a> or
       <a href="mailto:calvinjojis@gmail.com">email</a>
     </p>

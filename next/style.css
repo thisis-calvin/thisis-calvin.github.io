@@ -11,6 +11,7 @@
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
   min-height: 100svh; display: grid; grid-template-rows: auto 1fr auto; grid-template-columns: minmax(0, 1fr);
   background: var(--bg); color: var(--muted);
@@ -70,7 +71,7 @@ a:hover, a[aria-current], .bio a, .hi a { color: var(--ink); }
   display: grid; grid-template-columns: repeat(60, minmax(0, 1fr)); gap: 10px 0; align-items: stretch;
   width: min(100%, max(640px, calc((100svh - 380px) * 2)) + 2 * var(--pad)); margin: 0 auto;
 }
-.strip.grid .tile { width: auto; height: auto; aspect-ratio: var(--ar, 1.2); grid-column: span var(--span, 12); margin: 0 5px; transition: none; }
+.strip.grid .tile { width: calc(100% - 10px); height: auto; aspect-ratio: var(--ar, 1.2); grid-column: span var(--span, 12); margin: 0 5px; transition: none; }
 .strip.grid .tile a { border-radius: 4px; }
 .strip.grid .tile img { transition: transform .6s var(--ease); }
 .strip.grid .tile:hover img { transform: scale(1.04); }
@@ -104,6 +105,8 @@ a:hover, a[aria-current], .bio a, .hi a { color: var(--ink); }
 .strip, .bio { transition: opacity .32s ease, filter .32s ease; }
 body.out .strip, body.out .bio { opacity: 0; filter: blur(8px); }
 
+@media (max-width: 860px) { .top { flex-wrap: wrap; } }
+@media (max-width: 400px) { .tile.video .watch { max-width: calc(100% - 118px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } }
 @media (max-width: 720px) {
   :root { --h: 150px; --h-big: 150px; --gap: 10px; }
   body { font-size: 16px; }
@@ -112,13 +115,17 @@ body.out .strip, body.out .bio { opacity: 0; filter: blur(8px); }
   .top { flex-direction: column; align-items: flex-start; }
   .bottom { flex-direction: column; align-items: flex-start; }
   .hi { text-align: left; }
+  .hi a { display: inline-block; padding: 10px 6px; margin: -10px -6px; }
   .bio br { display: none; }
   .strip:not(.moving):not(.grid) { overflow-x: auto; scrollbar-width: none; }
   .stage > .intro { font-size: 16px; text-align: left; margin: 24px 0 20px; }
   .strip.grid .track { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; }
-  .strip.grid .tile { margin: 0; }
+  .strip.grid .tile { margin: 0; width: 100%; }
   .strip.grid .tile { grid-column: auto; aspect-ratio: 1.2; }
   .strip.grid .tile.video { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 16 / 9; }
+  .tile.video .sound, .tile.video .watch { bottom: 8px; padding: 4px 9px; font-size: 11px; }
+  .tile.video .sound { right: 8px; }
+  .tile.video .watch { left: 8px; max-width: calc(100% - 100px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 }
 @media (prefers-reduced-motion: reduce) {
   .strip { overflow-x: auto; }

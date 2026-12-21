@@ -10,7 +10,8 @@
   --ease: cubic-bezier(.22, .8, .24, 1);
 }
 * { box-sizing: border-box; }
-html, body { margin: 0; height: 100%; }
+html, body { margin: 0; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
   min-height: 100svh; display: grid; grid-template-rows: auto 1fr auto; grid-template-columns: minmax(0, 1fr);
   background: var(--bg); color: var(--muted);
@@ -55,6 +56,42 @@ a:hover, a[aria-current], .bio a, .hi a { color: var(--ink); }
 }
 .tile.grow span, .tile a:focus-visible span { opacity: 1; transform: none; }
 
+/* Intro line above the photos (views with intro) */
+.stage { flex-direction: column; justify-content: safe center; padding: 24px 0; }
+.stage > .intro {
+  margin: 0 auto 28px; padding: 0 var(--pad); max-width: 860px; text-align: center;
+  font-size: 18px; line-height: 1.55; color: var(--ink);
+}
+.stage > .intro a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #c9c8c4; }
+.stage > .intro a:hover { text-decoration-color: currentColor; }
+
+/* Grid views: photos sit still around the video in the centre */
+.strip.grid { height: auto; overflow: visible; justify-content: center; }
+.strip.grid .track {
+  display: grid; grid-template-columns: repeat(60, minmax(0, 1fr)); gap: 10px 0; align-items: stretch;
+  width: min(100%, max(640px, calc((100svh - 380px) * 2)) + 2 * var(--pad)); margin: 0 auto;
+}
+.strip.grid .tile { width: calc(100% - 10px); height: auto; aspect-ratio: var(--ar, 1.2); grid-column: span var(--span, 12); margin: 0 5px; transition: none; }
+.strip.grid .tile a { border-radius: 4px; }
+.strip.grid .tile img { transition: transform .6s var(--ease); }
+.strip.grid .tile:hover img { transform: scale(1.04); }
+.strip.grid .tile.video { aspect-ratio: auto; grid-column: var(--vcol, 13 / 49); }
+.strip.grid .tile:hover span { opacity: 1; transform: none; }
+.tile.video {
+  grid-column: var(--vcol, 13 / 49); grid-row: var(--vrow, 1 / 3); position: relative;
+  border-radius: 4px; overflow: hidden; background: #111; cursor: pointer;
+}
+.tile.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; pointer-events: none; }
+.tile.video.yt iframe { transform: scale(1.03); }
+.tile.video .cover { position: absolute; inset: 0; }
+.tile.video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.tile.video .sound, .tile.video .watch {
+  position: absolute; bottom: 12px; padding: 5px 12px; border-radius: 10px; border: 0;
+  background: rgba(255,255,255,.94); color: var(--ink); font: 12px/1.4 "Inter", system-ui, sans-serif; cursor: pointer;
+}
+.tile.video .sound { right: 12px; }
+.tile.video .watch { left: 12px; width: auto; height: auto; overflow: visible; }
+
 /* Bottom */
 .bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; padding: 0 var(--pad) var(--pad); }
 .bio, .hi { margin: 0; }
@@ -68,6 +105,8 @@ a:hover, a[aria-current], .bio a, .hi a { color: var(--ink); }
 .strip, .bio { transition: opacity .32s ease, filter .32s ease; }
 body.out .strip, body.out .bio { opacity: 0; filter: blur(8px); }
 
+@media (max-width: 860px) { .top { flex-wrap: wrap; } }
+@media (max-width: 400px) { .tile.video .watch { max-width: calc(100% - 118px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } }
 @media (max-width: 720px) {
   :root { --h: 150px; --h-big: 150px; --gap: 10px; }
   body { font-size: 16px; }
@@ -76,10 +115,23 @@ body.out .strip, body.out .bio { opacity: 0; filter: blur(8px); }
   .top { flex-direction: column; align-items: flex-start; }
   .bottom { flex-direction: column; align-items: flex-start; }
   .hi { text-align: left; }
+  .hi a { display: inline-block; padding: 10px 6px; margin: -10px -6px; }
   .bio br { display: none; }
-  .strip:not(.moving) { overflow-x: auto; scrollbar-width: none; }
+  .strip:not(.moving):not(.grid) { overflow-x: auto; scrollbar-width: none; }
+  .stage > .intro { font-size: 16px; text-align: left; margin: 24px 0 20px; }
+  .strip.grid .track { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; }
+  .strip.grid .tile { margin: 0; width: 100%; }
+  .strip.grid .tile { grid-column: auto; aspect-ratio: 1.2; }
+  .strip.grid .tile.video { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 16 / 9; }
+  .tile.video .sound, .tile.video .watch { bottom: 8px; padding: 4px 9px; font-size: 11px; }
+  .tile.video .sound { right: 8px; }
+  .tile.video .watch { left: 8px; max-width: calc(100% - 100px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 }
 @media (prefers-reduced-motion: reduce) {
   .strip { overflow-x: auto; }
   .strip, .bio, .tile { transition: none; }
 }
+
+/* Hovering any text turns the pointer into a drum. Links keep the usual hand. */
+p, li:not(.tile), h1, h2, h3, figcaption, .bio, .hi, .email span, .tile span { cursor: url("assets/drum-cursor.png") 16 16, auto; }
+a[href], a[href] *, .tile a[href] span, button { cursor: pointer; }

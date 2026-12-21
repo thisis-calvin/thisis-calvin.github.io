@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta name="robots" content="noindex">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>calvin</title>
@@ -13,9 +14,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=22">
 </head>
 <body>
+  <script>if (location.hash === "#memo") location.replace("about/");</script>
   <header class="top">
     <nav class="links" id="nav">
       <a class="me" href="#" data-view="home">
@@ -24,7 +26,6 @@
       <a href="#devcon" data-view="devcon">devcon</a>
       <a href="#ethglobal" data-view="ethglobal">ethglobal</a>
       <a href="#devfolio" data-view="devfolio">devfolio</a>
-      <a href="#memo" data-view="memo">memo</a>
       <a href="about/">about</a>
     </nav>
     <div class="email">
@@ -34,6 +35,7 @@
   </header>
 
   <main class="stage" id="stage">
+    <p class="intro" id="intro" aria-live="polite"></p>
     <div class="strip" id="strip" aria-label="Photos">
       <ul class="track" id="track"></ul>
     </div>
@@ -43,6 +45,7 @@
     <div class="bio" id="bio" aria-live="polite"></div>
     <p class="hi">
       Hi via <a href="https://x.com/thisiscalvin_" target="_blank" rel="noopener">x</a>,
+      <a href="https://www.linkedin.com/in/calvinjoji/" target="_blank" rel="noopener">linkedin</a>,
       <a href="https://letterboxd.com/thisiscalvin/" target="_blank" rel="noopener">letterboxd</a> or
       <a href="mailto:calvinjojis@gmail.com">email</a>
     </p>
@@ -55,7 +58,7 @@
       Each view is one item in the top bar. "home" is the first page.
         text:   the paragraph at the bottom left (HTML allowed, keep it short).
         photos: the strip. Each photo has
-                  image  a file in next/photos/ (e.g. "photos/devcon-stage.jpg"),
+                  image  a file in the root photos/ folder (e.g. "photos/devcon-stage.jpg"),
                          or "yt:VIDEO_ID" for that YouTube video's thumbnail,
                          or "" for a blank placeholder tile.
                   label  shown on hover.
@@ -63,6 +66,9 @@
                   ratio  optional width / height, e.g. 1 for square, 0.8 for portrait. Default 4/3.
         A view with more photos than fit on screen drifts right to left; otherwise it sits still.
         still: true keeps a view's photos in place even when they don't all fit.
+        grid: true lays the photos out in a still grid, with video (if any) in the centre.
+        video: optional { src, poster, link, label } (a video file: plays muted on a loop, click toggles sound)
+               or { youtube: "VIDEO_ID", link, label } (a YouTube embed, same look: muted loop, click for sound).
     */
     const yt = (id) => `https://www.youtube.com/watch?v=${id}`;
     const E = {
@@ -90,40 +96,63 @@
         photos: [E.cannes, E.zcash, E.brussels, E.taipei, E.india23, E.sf, E.denver, E.hyperliquid, E.singapore, E.newyork, E.india22, E.bangkok],
       },
       devcon: {
-        text: `Since May 2026 I've been on the Devcon team at the Ethereum Foundation.<br>
-               Devcon 8 brought Ethereum's builders to Jio World Centre, Mumbai, 3 to 6 November 2026.<br>
-               <span class="todo">More on my part in it soon.</span>`,
+        // grid: photos sit still in a grid around the video, which takes the centre.
+        grid: true,
+        text: `Event production for <a href="https://devcon.org/" target="_blank" rel="noopener">Devcon 8</a> in Mumbai,
+               the <a href="https://ethereum.foundation/" target="_blank" rel="noopener">Ethereum Foundation</a>’s flagship developer conference
+               and its first edition in India.<br>
+               The event welcomed 6,800+ attendees for 240+ talks and sessions, 90 hours of programming, and 9 Community Hubs,
+               supported by 225 volunteers from 21+ countries`,
+        video: {
+          src: "https://video.twimg.com/amplify_video/2119460185832095744/vid/avc1/1280x720/TGVfKk6PCLJ97eRQ.mp4?tag=29",
+          poster: "https://pbs.twimg.com/amplify_video_thumb/2119460185832095744/img/ACJN5t61RyYGcBko.jpg",
+          link: "https://x.com/EFDevcon/status/2119461867483693314",
+          label: "Devcon 8 recap · Mumbai · 2026",
+        },
         photos: [
-          { image: "", label: "Devcon 8 · Mumbai", link: "https://devcon.org/" },
-          { image: "", label: "Devcon 8 · Mumbai", link: "https://devcon.org/", ratio: 1 },
-          { image: "", label: "Devcon 8 · Mumbai", link: "https://devcon.org/" },
+          { image: "photos/devcon-crowd.jpg", label: "Devcon 8 · Mumbai · 2026" },
+          { image: "photos/devcon-main-hall.jpg", label: "Main hall · Devcon 8" },
+          { image: "photos/devcon-stage.jpg", label: "Devcon 8 · Mumbai · 2026" },
+          { image: "photos/devcon-keynote.jpg", label: "Main stage · Devcon 8" },
+          { image: "photos/devcon-open-hardware.jpg", label: "Open Hardware Zone · Devcon 8" },
+          { image: "photos/devcon-team.jpg", label: "Devcon 8 · Mumbai · 2026" },
+          { image: "photos/devcon-light-trail.jpg", label: "Devcon 8 · Mumbai · 2026" },
+          { image: "photos/devcon-supporters.jpg", label: "Supporters wall · Devcon 8" },
+          { image: "photos/devcon-swag.jpg", label: "Swag station · Devcon 8" },
         ],
       },
       ethglobal: {
-        text: `From April 2024 to March 2026 I worked on ETHGlobal's in-person events,<br>
-               hackathons across Europe, the US and Asia:<br>
-               Brussels, Singapore, San Francisco, Bangkok, Denver, Taipei, Cannes and New York.`,
-        photos: [E.brussels, E.singapore, E.sf, E.bangkok, E.denver, E.taipei, E.cannes, E.newyork],
+        grid: true,
+        text: `From April 2024 to March 2026, I worked on event production for <a href="https://ethglobal.com/" target="_blank" rel="noopener">ETHGlobal</a>’s in-person hackathons and summits
+               across Europe, the US and Asia, as well as virtual events.<br>
+               I collaborated with partners including Base, Eigen Labs, Optimism and Uniswap`,
+        video: { youtube: "WYS4V181S7g", link: yt("WYS4V181S7g"), label: "Bangkok · 2024" },
+        // The first four sit either side of the video; the rest share the bottom row.
+        // Here the labels are just the city and year.
+        photos: [E.bangkok, E.singapore, E.brussels, E.taipei, E.sf, E.denver, E.cannes, E.newyork]
+          .map((p) => ({ ...p, label: p.label.replace(/^(ETHGlobal|Pragma) /, "") })),
       },
       devfolio: {
-        text: `From August 2022 to May 2024 I was at Devfolio,<br>
-               growing India's builder community and running ETHIndia in Bengaluru.`,
-        photos: [E.india22, E.india23],
-      },
-      memo: {
-        still: true,
-        text: `i work across continents, collect way too many airport stamps,<br>
-               and somehow still get excited every time humans come together to make things.`,
+        grid: true,
+        text: `Led event production and operations at <a href="https://devfolio.co/" target="_blank" rel="noopener">Devfolio</a> for
+               <a href="https://ethindia.co/" target="_blank" rel="noopener">ETHIndia</a>, welcoming 2,000+ participants,
+               alongside partner events including ETHDenver ’24, Polygon Fellowship and Unfold by CoinDCX.<br>
+               Supported Devfolio’s 27,000+ member Discord community, helped launch product features
+               and oversaw merchandise design and distribution`,
+        video: { youtube: "S_KxidUhO7w", link: yt("S_KxidUhO7w"), label: "ETHIndia, Bengaluru · 2023" },
+        // Six photos: they alternate left, right, left, right… beside the video.
+        // position: optional, which part of the photo stays in view when it's cropped (CSS object-position).
         photos: [
-          { image: "", label: "photo" },
-          { image: "", label: "photo" },
-          { image: "", label: "photo" },
-          { image: "", label: "photo" },
-          { image: "", label: "photo" },
+          { image: "photos/devfolio-ethindia-gate.jpg", label: "ETHIndia · Bengaluru", position: "center 72%" },
+          { image: "photos/devfolio-ethindia-hall.jpg", label: "ETHIndia · Bengaluru" },
+          E.india22,
+          { image: "photos/devfolio-merch.jpg?v=2", label: "Devfolio merch · ETHIndia 2022" },
+          { image: "photos/devfolio-stage.jpg", label: "ETHIndia · Bengaluru", position: "center 30%" },
+          E.india23,
         ],
       },
     };
   </script>
-  <script src="main.js?v=7"></script>
+  <script src="main.js?v=18"></script>
 </body>
 </html>
