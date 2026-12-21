@@ -55,17 +55,39 @@
       if (i >= 4) { el.style.setProperty("--span", span); el.style.setProperty("--ar", `${span / 10}`); }
     });
     for (const el of track.children) { el.style.opacity = ""; el.style.filter = ""; }
-    // YouTube may switch captions on by itself; turn them off once the player is up.
+    // YouTube may switch captions on by itself: ask the player to report its state,
+    // and turn captions off whenever it starts playing.
     const frame = track.querySelector(".tile.video.yt iframe");
     if (frame) frame.addEventListener("load", () => {
-      for (const ms of [800, 2000, 4000, 8000]) setTimeout(() => {
-        for (const func of ["unloadModule"]) for (const mod of ["captions", "cc"])
-          frame.contentWindow.postMessage(JSON.stringify({ event: "command", func, args: [mod] }), "*");
-      }, ms);
+      const send = (msg) => frame.contentWindow && frame.contentWindow.postMessage(JSON.stringify(msg), "*");
+      send({ event: "listening", id: "yt" });
+      for (const ms of [800, 2500]) setTimeout(() => send({ event: "listening", id: "yt" }), ms);
     });
   }
 
+  addEventListener("message", (e) => {
+    if (!/youtube(-nocookie)?\.com$/.test(new URL(e.origin).hostname)) return;
+    let d; try { d = JSON.parse(e.data); } catch { return; }
+    const state = d && d.info && d.info.playerState;
+    if (state === 1 || d.event === "onReady") {
+      const frame = track.querySelector(".tile.video.yt iframe");
+      if (frame) for (const mod of ["captions", "cc"])
+        frame.contentWindow.postMessage(JSON.stringify({ event: "command", func: "unloadModule", args: [mod] }), "*");
+    }
+  });
+
   // Click the video (or its button) to turn the sound on and off.
+  addEventListener("message", (e) => {
+    if (!/youtube(-nocookie)?\.com$/.test(new URL(e.origin).hostname)) return;
+    let d; try { d = JSON.parse(e.data); } catch { return; }
+    const state = d && d.info && d.info.playerState;
+    if (state === 1 || d.event === "onReady") {
+      const frame = track.querySelector(".tile.video.yt iframe");
+      if (frame) for (const mod of ["captions", "cc"])
+        frame.contentWindow.postMessage(JSON.stringify({ event: "command", func: "unloadModule", args: [mod] }), "*");
+    }
+  });
+
   // Click the video (or its button) to turn the sound on and off.
   track.addEventListener("click", (e) => {
     const t = e.target.closest(".tile.video");

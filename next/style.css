@@ -81,6 +81,7 @@ a:hover, a[aria-current], .bio a, .hi a { color: var(--ink); }
   border-radius: 4px; overflow: hidden; background: #111; cursor: pointer;
 }
 .tile.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; pointer-events: none; }
+.tile.video.yt iframe { left: -2%; width: 104%; }
 .tile.video .cover { position: absolute; inset: 0; }
 .tile.video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .tile.video .sound, .tile.video .watch {
