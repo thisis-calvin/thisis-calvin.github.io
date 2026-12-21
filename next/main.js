@@ -218,7 +218,7 @@
     const text = document.getElementById("email").textContent.trim();
     try {
       await navigator.clipboard.writeText(text);
-      btn.textContent = "copied ✓";
+      btn.textContent = innerWidth <= 720 ? "✓" : "copied ✓";
     } catch {
       location.href = "mailto:" + text;
     }
