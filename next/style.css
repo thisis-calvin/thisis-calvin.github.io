@@ -126,5 +126,5 @@ body.out .strip, body.out .bio { opacity: 0; filter: blur(8px); }
 }
 
 /* Hovering any text turns the pointer into a drum. Links keep the usual hand. */
-p, li, h1, h2, h3, figcaption, .bio, .hi, .email span, .tile span { cursor: url("../assets/drum-cursor.png") 16 16, auto; }
+p, li:not(.tile), h1, h2, h3, figcaption, .bio, .hi, .email span, .tile span { cursor: url("../assets/drum-cursor.png") 16 16, auto; }
 a[href], a[href] *, .tile a[href] span, button { cursor: pointer; }
