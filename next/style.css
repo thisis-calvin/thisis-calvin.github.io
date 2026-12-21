@@ -112,7 +112,10 @@ body.out .strip, body.out .bio { opacity: 0; filter: blur(8px); }
   body { font-size: 16px; }
   .links { gap: 6px 12px; font-size: 15px; flex-wrap: wrap; }
   .me { gap: 8px; }
-  .top { flex-direction: column; align-items: flex-start; }
+  .top { flex-wrap: wrap; justify-content: flex-start; column-gap: 14px; row-gap: 10px; }
+  .links { display: contents; }
+  .email { gap: 6px; padding: 3px 4px 3px 12px; font-size: 14px; }
+  .email button { min-width: 0; padding: 4px 10px; }
   .bottom { flex-direction: column; align-items: flex-start; }
   .hi { text-align: left; }
   .hi a { display: inline-block; padding: 10px 6px; margin: -10px -6px; }
