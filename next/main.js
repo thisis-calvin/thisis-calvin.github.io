@@ -28,7 +28,7 @@
 
   const videoTile = (v) => v.youtube ? `
     <li class="tile video yt">
-      <iframe src="https://www.youtube-nocookie.com/embed/${esc(v.youtube)}?autoplay=1&mute=1&loop=1&playlist=${esc(v.youtube)}&controls=0&disablekb=1&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&enablejsapi=1"
+      <iframe src="https://www.youtube-nocookie.com/embed/${esc(v.youtube)}?autoplay=1&mute=1&loop=1&playlist=${esc(v.youtube)}&controls=0&disablekb=1&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&cc_load_policy=0&enablejsapi=1"
         title="${esc(v.label)}" allow="autoplay; encrypted-media" tabindex="-1"></iframe>
       <div class="cover"></div>
       <button type="button" class="sound">sound on</button>
@@ -55,6 +55,14 @@
       if (i >= 4) { el.style.setProperty("--span", span); el.style.setProperty("--ar", `${span / 10}`); }
     });
     for (const el of track.children) { el.style.opacity = ""; el.style.filter = ""; }
+    // YouTube may switch captions on by itself; turn them off once the player is up.
+    const frame = track.querySelector(".tile.video.yt iframe");
+    if (frame) frame.addEventListener("load", () => {
+      for (const ms of [800, 2000, 4000, 8000]) setTimeout(() => {
+        for (const func of ["unloadModule"]) for (const mod of ["captions", "cc"])
+          frame.contentWindow.postMessage(JSON.stringify({ event: "command", func, args: [mod] }), "*");
+      }, ms);
+    });
   }
 
   // Click the video (or its button) to turn the sound on and off.
