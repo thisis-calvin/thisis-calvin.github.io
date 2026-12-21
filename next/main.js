@@ -198,8 +198,8 @@
     setTimeout(swap, 320);
   }
   addEventListener("hashchange", () => show(viewFromHash()));
-  let resizeTimer;
-  addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { if (!VIEWS[current].grid) render(); }, 200); });
+  let resizeTimer, lastW = innerWidth;
+  addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { if (innerWidth === lastW) return; lastW = innerWidth; if (!VIEWS[current].grid) render(); }, 200); });
 
   // YouTube serves a 120px grey stand-in when a video has no max-res thumbnail;
   // the fallback has black bars baked in, which .hq zooms past.
