@@ -66,19 +66,7 @@
   }
 
   addEventListener("message", (e) => {
-    if (!/youtube(-nocookie)?\.com$/.test(new URL(e.origin).hostname)) return;
-    let d; try { d = JSON.parse(e.data); } catch { return; }
-    const state = d && d.info && d.info.playerState;
-    if (state === 1 || d.event === "onReady") {
-      const frame = track.querySelector(".tile.video.yt iframe");
-      if (frame) for (const mod of ["captions", "cc"])
-        frame.contentWindow.postMessage(JSON.stringify({ event: "command", func: "unloadModule", args: [mod] }), "*");
-    }
-  });
-
-  // Click the video (or its button) to turn the sound on and off.
-  addEventListener("message", (e) => {
-    if (!/youtube(-nocookie)?\.com$/.test(new URL(e.origin).hostname)) return;
+    if (!/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin)) return;
     let d; try { d = JSON.parse(e.data); } catch { return; }
     const state = d && d.info && d.info.playerState;
     if (state === 1 || d.event === "onReady") {
