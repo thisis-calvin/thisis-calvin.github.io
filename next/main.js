@@ -49,10 +49,19 @@
     hovered = -1;
     track.innerHTML = (v ? videoTile(v) : "") + photos.map((p, i) => tile(p, i, false)).join("");
     // Four photos flank the video; the rest split the bottom row evenly (the grid has 60 columns).
-    const rest = Math.max(1, photos.length - 4);
-    const span = Math.floor(60 / rest);
+    // With a video: up to six photos stand in two columns either side of it (three rows);
+    // with more, four flank it and the rest share the bottom row. Without a video, rows of three.
+    const tall = v && photos.length <= 6;
+    const flank = !v ? 0 : tall ? photos.length : 4;
+    const rest = Math.max(1, photos.length - flank);
+    const span = v ? Math.floor(60 / rest) : 20;
+    const vt = track.querySelector(".tile.video");
+    if (vt && tall) { vt.style.setProperty("--vcol", "11 / 51"); vt.style.setProperty("--vrow", `1 / ${Math.ceil(photos.length / 2) + 1}`); }
     track.querySelectorAll(".tile:not(.video)").forEach((el, i) => {
-      if (i >= 4) { el.style.setProperty("--span", span); el.style.setProperty("--ar", `${span / 10}`); }
+      if (tall) el.style.setProperty("--span", 10);
+      else if (i >= flank) { el.style.setProperty("--span", span); el.style.setProperty("--ar", v ? `${span / 10}` : "1.5"); }
+      const pos = photos[i] && photos[i].position;
+      if (pos) el.querySelector("img").style.objectPosition = pos;
     });
     for (const el of track.children) { el.style.opacity = ""; el.style.filter = ""; }
     // YouTube may switch captions on by itself: ask the player to report its state,
