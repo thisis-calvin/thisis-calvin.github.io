@@ -7,6 +7,7 @@
   const track = document.getElementById("track");
   const bio = document.getElementById("bio");
   const nav = document.getElementById("nav");
+  const intro = document.getElementById("intro");
 
   const SPEED = 38; // px per second
 
@@ -25,7 +26,37 @@
       </a>
     </li>`;
 
+  const videoTile = (v) => `
+    <li class="tile video">
+      <video src="${esc(v.src)}" poster="${esc(v.poster || "")}" autoplay muted loop playsinline preload="metadata" aria-label="${esc(v.label)}"></video>
+      <button type="button" class="sound">sound on</button>
+      ${v.link ? `<a class="watch" href="${esc(v.link)}" target="_blank" rel="noopener">${esc(v.label)} ↗</a>` : ""}
+    </li>`;
+
+  function renderGrid() {
+    const v = VIEWS[current].video;
+    strip.classList.remove("moving");
+    strip.classList.add("grid");
+    track.style.transform = "";
+    moving = false;
+    hovered = -1;
+    track.innerHTML = (v ? videoTile(v) : "") + photos.map((p, i) => tile(p, i, false)).join("");
+    for (const el of track.children) { el.style.opacity = ""; el.style.filter = ""; }
+  }
+
+  // Click the video (or its button) to turn the sound on and off.
+  track.addEventListener("click", (e) => {
+    const t = e.target.closest(".tile.video");
+    if (!t || e.target.closest(".watch")) return;
+    const vid = t.querySelector("video");
+    vid.muted = !vid.muted;
+    if (!vid.muted) vid.play();
+    t.querySelector(".sound").textContent = vid.muted ? "sound on" : "sound off";
+  });
+
   function render() {
+    if (VIEWS[current].grid) return renderGrid();
+    strip.classList.remove("grid");
     const one = photos.map((p, i) => tile(p, i, false)).join("");
     strip.classList.remove("moving");
     track.innerHTML = one;
@@ -107,6 +138,8 @@
     const swap = () => {
       photos = VIEWS[name].photos;
       bio.innerHTML = VIEWS[name].text;
+      intro.innerHTML = VIEWS[name].intro || "";
+      intro.hidden = !VIEWS[name].intro;
       render();
       document.body.classList.remove("out");
     };
@@ -116,7 +149,7 @@
   }
   addEventListener("hashchange", () => show(viewFromHash()));
   let resizeTimer;
-  addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(render, 200); });
+  addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { if (!VIEWS[current].grid) render(); }, 200); });
 
   // YouTube serves a 120px grey stand-in when a video has no max-res thumbnail;
   // the fallback has black bars baked in, which .hq zooms past.
