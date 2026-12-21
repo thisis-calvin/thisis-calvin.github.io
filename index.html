@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
+  <script>if (location.hash === "#memo") location.replace("about/");</script>
   <header class="top">
     <nav class="links" id="nav">
       <a class="me" href="#" data-view="home">
@@ -24,7 +25,6 @@
       <a href="#devcon" data-view="devcon">devcon</a>
       <a href="#ethglobal" data-view="ethglobal">ethglobal</a>
       <a href="#devfolio" data-view="devfolio">devfolio</a>
-      <a href="#memo" data-view="memo">memo</a>
       <a href="about/">about</a>
     </nav>
     <div class="email">
@@ -109,18 +109,6 @@
         text: `From August 2022 to May 2024 I was at Devfolio,<br>
                growing India's builder community and running ETHIndia in Bengaluru.`,
         photos: [E.india22, E.india23],
-      },
-      memo: {
-        still: true,
-        text: `i work across continents, collect way too many airport stamps,<br>
-               and somehow still get excited every time humans come together to make things.`,
-        photos: [
-          { image: "", label: "photo" },
-          { image: "", label: "photo" },
-          { image: "", label: "photo" },
-          { image: "", label: "photo" },
-          { image: "", label: "photo" },
-        ],
       },
     };
   </script>

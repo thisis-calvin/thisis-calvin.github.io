@@ -19,7 +19,7 @@ body.about-page {
 
 .polaroids { position: absolute; inset: 0; pointer-events: none; }
 .polaroid {
-  position: absolute; left: var(--x); top: var(--y); width: clamp(180px, 13vw, 240px);
+  position: absolute; left: var(--x); top: var(--y); width: clamp(180px, 15vw, 280px);
   margin: 0; padding: 12px 12px 0; background: #fbfaf6; pointer-events: auto;
   box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 10px 28px rgba(0,0,0,.08);
   transform: rotate(var(--rot)); transition: transform .4s var(--ease), box-shadow .4s var(--ease);
@@ -42,6 +42,18 @@ body.about-page {
 .rules li { background: #ebeae6; border-radius: 10px; padding: 14px 20px; font-size: 16px; color: #3d3d42; }
 
 .about-page .bottom { padding-top: 0; }
+
+/* Like the reference: the memo line and the links stay pinned to the bottom
+   corners while the page scrolls under a soft fade. */
+@media (min-width: 721px) {
+  .about { padding-bottom: 120px; }
+  .about-page .bottom {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; padding-top: 72px; pointer-events: none;
+    background: linear-gradient(to bottom, rgba(246,245,242,0), var(--bg) 70%);
+  }
+  .about-page .bottom > * { pointer-events: auto; background: var(--bg); padding: 4px 8px; margin: 0 -8px; border-radius: 6px; }
+}
+.about-page .bio { font-size: 15px; line-height: 1.6; color: var(--ink); }
 
 /* Narrower screens: polaroids leave the margins and sit in a row under the story */
 @media (max-width: 1280px) {
