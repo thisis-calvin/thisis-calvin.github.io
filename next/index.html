@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
   <script>if (location.hash === "#memo") location.replace("about/");</script>
@@ -67,7 +67,8 @@
         still: true keeps a view's photos in place even when they don't all fit.
         grid: true lays the photos out in a still grid, with video (if any) in the centre.
         intro: optional text above the photos (HTML allowed).
-        video: optional { src, poster, link, label }: plays muted on a loop; click toggles sound.
+        video: optional { src, poster, link, label } (a video file: plays muted on a loop, click toggles sound)
+               or { youtube: "VIDEO_ID", link, label } (a YouTube embed, muted, with its own controls).
     */
     const yt = (id) => `https://www.youtube.com/watch?v=${id}`;
     const E = {
@@ -121,10 +122,13 @@
         ],
       },
       ethglobal: {
-        text: `From April 2024 to March 2026 I worked on ETHGlobal's in-person events,<br>
-               hackathons across Europe, the US and Asia:<br>
-               Brussels, Singapore, San Francisco, Bangkok, Denver, Taipei, Cannes and New York.`,
-        photos: [E.brussels, E.singapore, E.sf, E.bangkok, E.denver, E.taipei, E.cannes, E.newyork],
+        grid: true,
+        intro: `From April 2024 to March 2026, I worked on event production for <a href="https://ethglobal.com/" target="_blank" rel="noopener">ETHGlobal</a>’s in-person hackathons and summits
+                across Europe, the US and Asia, as well as virtual events.`,
+        text: `I collaborated with partners including Base, Eigen Labs, Optimism and Uniswap`,
+        video: { youtube: "WYS4V181S7g", link: yt("WYS4V181S7g"), label: "ETHGlobal Bangkok · 2024" },
+        // The first four sit either side of the video; the rest share the bottom row.
+        photos: [E.bangkok, E.singapore, E.brussels, E.taipei, E.sf, E.denver, E.cannes, E.newyork],
       },
       devfolio: {
         text: `From August 2022 to May 2024 I was at Devfolio,<br>
@@ -133,6 +137,6 @@
       },
     };
   </script>
-  <script src="main.js?v=9"></script>
+  <script src="main.js?v=10"></script>
 </body>
 </html>
