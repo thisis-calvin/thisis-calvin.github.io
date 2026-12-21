@@ -26,7 +26,11 @@
       </a>
     </li>`;
 
-  const videoTile = (v) => `
+  const videoTile = (v) => v.youtube ? `
+    <li class="tile video yt">
+      <iframe src="https://www.youtube-nocookie.com/embed/${esc(v.youtube)}?autoplay=1&mute=1&loop=1&playlist=${esc(v.youtube)}&playsinline=1&rel=0&modestbranding=1"
+        title="${esc(v.label)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>
+    </li>` : `
     <li class="tile video">
       <video src="${esc(v.src)}" poster="${esc(v.poster || "")}" autoplay muted loop playsinline preload="metadata" aria-label="${esc(v.label)}"></video>
       <button type="button" class="sound">sound on</button>
@@ -41,12 +45,18 @@
     moving = false;
     hovered = -1;
     track.innerHTML = (v ? videoTile(v) : "") + photos.map((p, i) => tile(p, i, false)).join("");
+    // Four photos flank the video; the rest split the bottom row evenly (the grid has 60 columns).
+    const rest = Math.max(1, photos.length - 4);
+    const span = Math.floor(60 / rest);
+    track.querySelectorAll(".tile:not(.video)").forEach((el, i) => {
+      if (i >= 4) { el.style.setProperty("--span", span); el.style.setProperty("--ar", `${span / 10}`); }
+    });
     for (const el of track.children) { el.style.opacity = ""; el.style.filter = ""; }
   }
 
   // Click the video (or its button) to turn the sound on and off.
   track.addEventListener("click", (e) => {
-    const t = e.target.closest(".tile.video");
+    const t = e.target.closest(".tile.video:not(.yt)");
     if (!t || e.target.closest(".watch")) return;
     const vid = t.querySelector("video");
     vid.muted = !vid.muted;
