@@ -58,7 +58,7 @@
     const vt = track.querySelector(".tile.video");
     if (vt && tall) { vt.style.setProperty("--vcol", "11 / 51"); vt.style.setProperty("--vrow", `1 / ${Math.ceil(photos.length / 2) + 1}`); }
     track.querySelectorAll(".tile:not(.video)").forEach((el, i) => {
-      if (tall) el.style.setProperty("--span", 10);
+      if (tall) { el.style.setProperty("--span", 10); el.style.setProperty("--ar", "1.35"); }
       else if (i >= flank) { el.style.setProperty("--span", span); el.style.setProperty("--ar", v ? `${span / 10}` : "1.5"); }
       const pos = photos[i] && photos[i].position;
       if (pos) el.querySelector("img").style.objectPosition = pos;
