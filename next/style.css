@@ -80,7 +80,10 @@ a:hover, a[aria-current], .bio a, .hi a { color: var(--ink); }
   grid-column: 13 / 49; grid-row: 1 / 3; position: relative;
   border-radius: 4px; overflow: hidden; background: #111; cursor: pointer;
 }
-.tile.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+.tile.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; pointer-events: none; }
+/* YouTube is a 16:9 player; scale it a touch so it fills the tile like the Devcon video */
+.tile.video.yt iframe { inset: -6% 0; height: 112%; }
+.tile.video .cover { position: absolute; inset: 0; }
 .tile.video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .tile.video .sound, .tile.video .watch {
   position: absolute; bottom: 12px; padding: 5px 12px; border-radius: 10px; border: 0;
