@@ -1,148 +1,129 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>calvinn</title>
-  <meta name="description" content="Calvin's personal website. Events, community and good people building cool stuff.">
-  <meta property="og:title" content="calvinn">
-  <meta property="og:description" content="Calvin's personal website">
-  <meta property="og:image" content="https://thisis-calvin.github.io/assets/og-image.jpg">
-  <meta property="og:type" content="website">
+  <title>calvin</title>
+  <meta name="description" content="Calvin is on the Devcon team at the Ethereum Foundation. Previously ETHGlobal and Devfolio.">
+  <meta property="og:title" content="calvin">
+  <meta property="og:description" content="On the Devcon team at the Ethereum Foundation. Previously ETHGlobal and Devfolio.">
+  <meta property="og:image" content="https://calvinn.me/assets/og-image.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="calvinn">
-  <meta name="twitter:image" content="https://thisis-calvin.github.io/assets/og-image.jpg">
   <link rel="icon" href="assets/icon.jpg">
-  <link rel="apple-touch-icon" href="assets/icon.jpg">
-  <link rel="stylesheet" href="style.css">
-  <script>
-    // Apply saved theme before paint to avoid a flash.
-    try { if (localStorage.getItem("theme") === "light") document.documentElement.classList.remove("dark"); } catch (e) {}
-  </script>
-  <noscript><style>.window{display:block!important;position:static!important;margin:16px auto!important;transform:none!important}.desktop-icons,.dock{display:none}</style></noscript>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
-  <canvas id="stars" aria-hidden="true"></canvas>
-
-  <header class="menubar">
-    <div class="menubar-left">
-      <button class="menu-logo" id="about-machine" aria-label="About this computer">✦</button>
-      <strong class="menu-name">calvinn</strong>
-      <button class="menu-item" data-open="work">Work</button>
-      <button class="menu-item" data-open="about">About</button>
-      <button class="menu-item" data-open="contact">Contact</button>
-    </div>
-    <div class="menubar-right">
-      <button class="menu-item" id="theme-toggle" aria-label="Toggle light and dark mode">☾</button>
-      <time id="clock"></time>
+  <header class="top">
+    <nav class="links" id="nav">
+      <a class="me" href="#" data-view="home">
+        <img src="assets/avatar.png?v=2" alt="" width="28" height="28">@thisiscalvin_
+      </a>
+      <a href="#devcon" data-view="devcon">devcon</a>
+      <a href="#ethglobal" data-view="ethglobal">ethglobal</a>
+      <a href="#devfolio" data-view="devfolio">devfolio</a>
+      <a href="#memo" data-view="memo">memo</a>
+      <a href="about/">about</a>
+    </nav>
+    <div class="email">
+      <span id="email">calvinjojis@gmail.com</span>
+      <button id="copy" type="button">copy</button>
     </div>
   </header>
 
-  <main class="desktop" id="desktop">
-    <nav class="desktop-icons" aria-label="Desktop">
-      <button class="icon" data-open="work"><span class="glyph folder"></span><span class="label">Work</span></button>
-      <button class="icon" data-open="games"><span class="glyph folder"></span><span class="label">got any<br>games?</span></button>
-      <button class="icon" data-open="songs"><span class="glyph cd"></span><span class="label">songs i found<br>on the side<br>of the road</span></button>
-      <button class="icon" data-open="contact"><span class="glyph folder"></span><span class="label">Contact</span></button>
-      <button class="icon" data-open="about"><span class="glyph folder"></span><span class="label">About</span></button>
-      <button class="icon" data-open="tapes"><span class="glyph tape"></span><span class="label">event tapes</span></button>
-    </nav>
-
-    <aside class="sticky" aria-label="Note">
-      <p>currently: devcon ✈️</p>
-      <p class="sticky-small">drag the windows around</p>
-    </aside>
-
-    <section class="window" id="win-work" data-title="Work" aria-labelledby="t-work" hidden>
-      <div class="titlebar"><button class="close" aria-label="Close"></button><h2 id="t-work">Work</h2></div>
-      <div class="body">
-        <ul class="jobs">
-          <li><a href="https://ethereum.foundation/" target="_blank" rel="noopener">Ethereum Foundation</a><span>May 2026 – Present</span></li>
-          <li><a href="https://ethglobal.com/" target="_blank" rel="noopener">ETHGlobal</a><span>April 2024 – March 2026</span></li>
-          <li><a href="https://devfolio.co/" target="_blank" rel="noopener">Devfolio</a><span>August 2022 – May 2024</span></li>
-          <li><a href="https://www.morganstanley.com/" target="_blank" rel="noopener">Morgan Stanley</a><span>June 2021 – August 2022</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="window wide" id="win-about" aria-labelledby="t-about" hidden>
-      <div class="titlebar"><button class="close" aria-label="Close"></button><h2 id="t-about">About</h2></div>
-      <div class="body prose">
-        <div class="about-head">
-          <img src="assets/avatar.png" alt="Calvin's avatar" width="72" height="72">
-          <p class="strong">hey, i'm calvin 👋</p>
-        </div>
-        <p>currently working in the devcon team to host ethereum foundation's flagship conference.</p>
-        <p>previously i grew ethereum's global community through hackathons, conferences &amp; curated experiences at ETHGlobal and Devfolio, and before that was figuring out trading options at Morgan Stanley.</p>
-        <p>i work across continents, collect way too many airport stamps, and somehow still get excited every time humans come together to make things.</p>
-        <p class="strong">if you're into building cool stuff with good people, we'll get along 💛</p>
-      </div>
-    </section>
-
-    <section class="window" id="win-contact" aria-labelledby="t-contact" hidden>
-      <div class="titlebar"><button class="close" aria-label="Close"></button><h2 id="t-contact">Contact</h2></div>
-      <div class="body links">
-        <a href="mailto:calvinjojis@gmail.com">calvinjojis@gmail.com</a>
-        <a href="https://x.com/thisiscalvin_" target="_blank" rel="noopener">x.com/thisiscalvin_</a>
-        <a href="https://farcaster.xyz/thisiscalvin" target="_blank" rel="noopener">farcaster.xyz/thisiscalvin</a>
-      </div>
-    </section>
-
-    <section class="window" id="win-songs" aria-labelledby="t-songs" hidden>
-      <div class="titlebar"><button class="close" aria-label="Close"></button><h2 id="t-songs">songs i found on the side of the road</h2></div>
-      <div class="body">
-        <iframe class="spotify" data-src="https://open.spotify.com/embed/playlist/7FngXASkyENvc2Zg4t6MaB?utm_source=generator&amp;theme=0" title="Spotify playlist" height="152" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-      </div>
-    </section>
-
-    <section class="window" id="win-games" aria-labelledby="t-games" hidden>
-      <div class="titlebar"><button class="close" aria-label="Close"></button><h2 id="t-games">got any games?</h2></div>
-      <div class="body">
-        <p class="muted"><em>coming soon... maybe</em></p>
-        <div class="slots"><span>?</span><span>?</span><span>?</span></div>
-      </div>
-    </section>
-
-    <section class="window wide" id="win-tapes" aria-labelledby="t-tapes" hidden>
-      <div class="titlebar"><button class="close" aria-label="Close"></button><h2 id="t-tapes">event tapes</h2></div>
-      <div class="body scroll">
-        <p class="muted"><em>some recordings from past events</em></p>
-        <h3>2025</h3>
-        <a class="tape-link" href="https://www.youtube.com/watch?v=pZ_m3o7EgA4" target="_blank" rel="noopener">ETHGlobal Taipei</a>
-        <a class="tape-link" href="https://www.youtube.com/watch?v=MVJNB3Q9HA0" target="_blank" rel="noopener">ETHGlobal Cannes</a>
-        <a class="tape-link" href="https://www.youtube.com/watch?v=cmWCH391jZM" target="_blank" rel="noopener">ETHGlobal New York</a>
-        <a class="tape-link" href="https://www.youtube.com/watch?v=Ouml0A3UmLY" target="_blank" rel="noopener">Pragma Denver</a>
-        <h3>2024</h3>
-        <a class="tape-link" href="https://www.youtube.com/watch?v=Be1HQb4goco" target="_blank" rel="noopener">ETHGlobal Brussels</a>
-        <a class="tape-link" href="https://www.youtube.com/watch?v=WYS4V181S7g" target="_blank" rel="noopener">ETHGlobal Bangkok</a>
-        <a class="tape-link" href="https://www.youtube.com/watch?v=V-3QRspj4jw" target="_blank" rel="noopener">ETHGlobal San Francisco</a>
-        <h3>2023</h3>
-        <a class="tape-link" href="https://www.youtube.com/watch?v=S_KxidUhO7w" target="_blank" rel="noopener">ETHIndia 2023</a>
-        <h3>2022</h3>
-        <a class="tape-link" href="https://www.youtube.com/watch?v=rWc1X9yA-wU" target="_blank" rel="noopener">ETHIndia 2022</a>
-      </div>
-    </section>
-
-    <section class="window" id="win-machine" aria-labelledby="t-machine" hidden>
-      <div class="titlebar"><button class="close" aria-label="Close"></button><h2 id="t-machine">About this computer</h2></div>
-      <div class="body center">
-        <img src="assets/avatar.png" alt="" width="88" height="88" class="avatar-lg">
-        <p class="strong">calvinn os</p>
-        <p class="muted">version 2.0 · hand-written html, css &amp; js</p>
-        <p class="muted">memory: too many airport stamps</p>
-      </div>
-    </section>
+  <main class="stage" id="stage">
+    <div class="strip" id="strip" aria-label="Photos">
+      <ul class="track" id="track"></ul>
+    </div>
   </main>
 
-  <nav class="dock" aria-label="Dock">
-    <button data-open="work" title="Work"><span class="glyph folder"></span></button>
-    <button data-open="about" title="About"><span class="glyph person"></span></button>
-    <button data-open="songs" title="Songs"><span class="glyph cd"></span></button>
-    <button data-open="tapes" title="Tapes"><span class="glyph tape"></span></button>
-    <button data-open="games" title="Games"><span class="glyph game"></span></button>
-    <button data-open="contact" title="Contact"><span class="glyph mail"></span></button>
-  </nav>
+  <footer class="bottom">
+    <div class="bio" id="bio" aria-live="polite"></div>
+    <p class="hi">
+      Hi via <a href="https://x.com/thisiscalvin_" target="_blank" rel="noopener">x</a>,
+      <a href="https://letterboxd.com/thisiscalvin/" target="_blank" rel="noopener">letterboxd</a> or
+      <a href="mailto:calvinjojis@gmail.com">email</a>
+    </p>
+  </footer>
 
-  <script src="script.js"></script>
+  <script>
+    /*
+      Everything on the page lives here.
+
+      Each view is one item in the top bar. "home" is the first page.
+        text:   the paragraph at the bottom left (HTML allowed, keep it short).
+        photos: the strip. Each photo has
+                  image  a file in next/photos/ (e.g. "photos/devcon-stage.jpg"),
+                         or "yt:VIDEO_ID" for that YouTube video's thumbnail,
+                         or "" for a blank placeholder tile.
+                  label  shown on hover.
+                  link   optional, opens on click.
+                  ratio  optional width / height, e.g. 1 for square, 0.8 for portrait. Default 4/3.
+        A view with more photos than fit on screen drifts right to left; otherwise it sits still.
+        still: true keeps a view's photos in place even when they don't all fit.
+    */
+    const yt = (id) => `https://www.youtube.com/watch?v=${id}`;
+    const E = {
+      cannes:   { image: "yt:MVJNB3Q9HA0", label: "ETHGlobal Cannes · 2025", link: yt("MVJNB3Q9HA0") },
+      india23:  { image: "photos/ethindia-2023.jpg", ratio: 3 / 2, label: "ETHIndia, Bengaluru · 2023", link: yt("S_KxidUhO7w") },
+      bangkok:  { image: "photos/ethglobal-bangkok.jpg", ratio: 2 / 3, label: "ETHGlobal Bangkok · 2024", link: yt("WYS4V181S7g") },
+      newyork:  { image: "yt:cmWCH391jZM", label: "ETHGlobal New York · 2025", link: yt("cmWCH391jZM") },
+      brussels: { image: "photos/ethglobal-brussels.jpg", ratio: 3 / 2, label: "ETHGlobal Brussels · 2024", link: yt("Be1HQb4goco") },
+      taipei:   { image: "photos/ethglobal-taipei.jpg", ratio: 3 / 2, label: "ETHGlobal Taipei · 2025", link: yt("pZ_m3o7EgA4") },
+      sf:       { image: "photos/ethglobal-san-francisco.jpg", ratio: 3 / 2, label: "ETHGlobal San Francisco · 2024", link: yt("V-3QRspj4jw") },
+      singapore:{ image: "photos/ethglobal-singapore.jpg", ratio: 3 / 2, label: "ETHGlobal Singapore · 2024", link: yt("5VOUsAglDcg") },
+      zcash:    { image: "photos/zcash-hackathon.jpg?v=2", ratio: 3 / 2, label: "Zcash Hackathon · 2026", link: "https://x.com/joinwebzero/status/2120532578591740256" },
+      hyperliquid: { image: "photos/hyperliquid-india.jpg", ratio: 0.75, label: "Hyperliquid India · Hack + After Party · 2026", link: "https://x.com/Hyperliquid_In/status/2122313053249388581" },
+      denver:   { image: "photos/pragma-denver.jpg", ratio: 3 / 2, label: "Pragma Denver · 2025", link: yt("Ouml0A3UmLY") },
+      india22:  { image: "photos/ethindia-2022.jpg", ratio: 3 / 2, label: "ETHIndia, Bengaluru · 2022", link: yt("rWc1X9yA-wU") },
+    };
+
+    const VIEWS = {
+      home: {
+        text: `Produced complex events across Asia Pacific, Europe and North America<br>
+               for <a href="https://ethereum.foundation/" target="_blank" rel="noopener">Ethereum Foundation</a>,
+               <a href="https://ethglobal.com/" target="_blank" rel="noopener">ETHGlobal</a> and
+               <a href="https://devfolio.co/" target="_blank" rel="noopener">Devfolio</a>, with 30,000+ attendees.`,
+        // Mixed so the ETHGlobal events don't all sit together.
+        photos: [E.cannes, E.zcash, E.brussels, E.taipei, E.india23, E.sf, E.denver, E.hyperliquid, E.singapore, E.newyork, E.india22, E.bangkok],
+      },
+      devcon: {
+        text: `Since May 2026 I've been on the Devcon team at the Ethereum Foundation.<br>
+               Devcon 8 brought Ethereum's builders to Jio World Centre, Mumbai, 3 to 6 November 2026.<br>
+               <span class="todo">More on my part in it soon.</span>`,
+        photos: [
+          { image: "", label: "Devcon 8 · Mumbai", link: "https://devcon.org/" },
+          { image: "", label: "Devcon 8 · Mumbai", link: "https://devcon.org/", ratio: 1 },
+          { image: "", label: "Devcon 8 · Mumbai", link: "https://devcon.org/" },
+        ],
+      },
+      ethglobal: {
+        text: `From April 2024 to March 2026 I worked on ETHGlobal's in-person events,<br>
+               hackathons across Europe, the US and Asia:<br>
+               Brussels, Singapore, San Francisco, Bangkok, Denver, Taipei, Cannes and New York.`,
+        photos: [E.brussels, E.singapore, E.sf, E.bangkok, E.denver, E.taipei, E.cannes, E.newyork],
+      },
+      devfolio: {
+        text: `From August 2022 to May 2024 I was at Devfolio,<br>
+               growing India's builder community and running ETHIndia in Bengaluru.`,
+        photos: [E.india22, E.india23],
+      },
+      memo: {
+        still: true,
+        text: `i work across continents, collect way too many airport stamps,<br>
+               and somehow still get excited every time humans come together to make things.`,
+        photos: [
+          { image: "", label: "photo" },
+          { image: "", label: "photo" },
+          { image: "", label: "photo" },
+          { image: "", label: "photo" },
+          { image: "", label: "photo" },
+        ],
+      },
+    };
+  </script>
+  <script src="main.js?v=7"></script>
 </body>
 </html>
