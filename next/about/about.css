@@ -8,7 +8,7 @@ body.about-page {
 .about { position: relative; padding: 0 var(--pad); }
 
 /* Intro: headline and story in the middle, polaroids around it */
-.intro { position: relative; padding-top: 120px; min-height: calc(800px + 17vw); }
+.intro { position: relative; padding-top: 120px; }
 .copy { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; }
 .copy h1 {
   margin: 0 0 40px; color: var(--ink);
