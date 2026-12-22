@@ -21,7 +21,7 @@
   <header class="top">
     <nav class="links" id="nav">
       <a class="me" href="#" data-view="home">
-        <img src="../assets/avatar.png?v=2" alt="" width="28" height="28">@thisiscalvin_
+        <img src="../photos/small/avatar.webp" alt="" width="28" height="28">@thisiscalvin_
       </a>
       <a href="#devcon" data-view="devcon">devcon</a>
       <a href="#ethglobal" data-view="ethglobal">ethglobal</a>
@@ -58,7 +58,7 @@
       Each view is one item in the top bar. "home" is the first page.
         text:   the paragraph at the bottom left (HTML allowed, keep it short).
         photos: the strip. Each photo has
-                  image  a file in the root photos/ folder (e.g. "../photos/devcon-stage.jpg"),
+                  image  a file in the root photos/ folder (e.g. "../photos/small/devcon-stage.webp"),
                          or "yt:VIDEO_ID" for that YouTube video's thumbnail,
                          or "" for a blank placeholder tile.
                   label  shown on hover.
@@ -73,17 +73,17 @@
     const yt = (id) => `https://www.youtube.com/watch?v=${id}`;
     const E = {
       cannes:   { image: "yt:MVJNB3Q9HA0", label: "ETHGlobal Cannes · 2025", link: yt("MVJNB3Q9HA0") },
-      india23:  { image: "../photos/ethindia-2023.jpg", ratio: 3 / 2, label: "ETHIndia, Bengaluru · 2023", link: yt("S_KxidUhO7w") },
-      bangkok:  { image: "../photos/ethglobal-bangkok.jpg", ratio: 2 / 3, label: "ETHGlobal Bangkok · 2024", link: yt("WYS4V181S7g") },
+      india23:  { image: "../photos/small/ethindia-2023.webp", ratio: 3 / 2, label: "ETHIndia, Bengaluru · 2023", link: yt("S_KxidUhO7w") },
+      bangkok:  { image: "../photos/small/ethglobal-bangkok.webp", ratio: 2 / 3, label: "ETHGlobal Bangkok · 2024", link: yt("WYS4V181S7g") },
       newyork:  { image: "yt:cmWCH391jZM", label: "ETHGlobal New York · 2025", link: yt("cmWCH391jZM") },
-      brussels: { image: "../photos/ethglobal-brussels.jpg", ratio: 3 / 2, label: "ETHGlobal Brussels · 2024", link: yt("Be1HQb4goco") },
-      taipei:   { image: "../photos/ethglobal-taipei.jpg", ratio: 3 / 2, label: "ETHGlobal Taipei · 2025", link: yt("pZ_m3o7EgA4") },
-      sf:       { image: "../photos/ethglobal-san-francisco.jpg", ratio: 3 / 2, label: "ETHGlobal San Francisco · 2024", link: yt("V-3QRspj4jw") },
-      singapore:{ image: "../photos/ethglobal-singapore.jpg", ratio: 3 / 2, label: "ETHGlobal Singapore · 2024", link: yt("5VOUsAglDcg") },
-      zcash:    { image: "../photos/zcash-hackathon.jpg?v=2", ratio: 3 / 2, label: "Zcash Hackathon · 2026", link: "https://x.com/joinwebzero/status/2120532578591740256" },
-      hyperliquid: { image: "../photos/hyperliquid-india.jpg", ratio: 0.75, label: "Hyperliquid India · Hack + After Party · 2026", link: "https://x.com/Hyperliquid_In/status/2122313053249388581" },
-      denver:   { image: "../photos/pragma-denver.jpg", ratio: 3 / 2, label: "Pragma Denver · 2025", link: yt("Ouml0A3UmLY") },
-      india22:  { image: "../photos/ethindia-2022.jpg", ratio: 3 / 2, label: "ETHIndia, Bengaluru · 2022", link: yt("rWc1X9yA-wU") },
+      brussels: { image: "../photos/small/ethglobal-brussels.webp", ratio: 3 / 2, label: "ETHGlobal Brussels · 2024", link: yt("Be1HQb4goco") },
+      taipei:   { image: "../photos/small/ethglobal-taipei.webp", ratio: 3 / 2, label: "ETHGlobal Taipei · 2025", link: yt("pZ_m3o7EgA4") },
+      sf:       { image: "../photos/small/ethglobal-san-francisco.webp", ratio: 3 / 2, label: "ETHGlobal San Francisco · 2024", link: yt("V-3QRspj4jw") },
+      singapore:{ image: "../photos/small/ethglobal-singapore.webp", ratio: 3 / 2, label: "ETHGlobal Singapore · 2024", link: yt("5VOUsAglDcg") },
+      zcash:    { image: "../photos/small/zcash-hackathon.webp", ratio: 3 / 2, label: "Zcash Hackathon · 2026", link: "https://x.com/joinwebzero/status/2120532578591740256" },
+      hyperliquid: { image: "../photos/small/hyperliquid-india.webp", ratio: 0.75, label: "Hyperliquid India · Hack + After Party · 2026", link: "https://x.com/Hyperliquid_In/status/2122313053249388581" },
+      denver:   { image: "../photos/small/pragma-denver.webp", ratio: 3 / 2, label: "Pragma Denver · 2025", link: yt("Ouml0A3UmLY") },
+      india22:  { image: "../photos/small/ethindia-2022.webp", ratio: 3 / 2, label: "ETHIndia, Bengaluru · 2022", link: yt("rWc1X9yA-wU") },
     };
 
     const VIEWS = {
@@ -104,21 +104,21 @@
                The event welcomed 6,800+ attendees for 240+ talks and sessions, 90 hours of programming, and 9 Community Hubs,
                supported by 225 volunteers from 21+ countries`,
         video: {
-          src: "../photos/devcon-recap.mp4",
-          poster: "../photos/devcon-recap.jpg",
+          src: "../photos/small/devcon-recap.mp4",
+          poster: "../photos/small/devcon-recap.webp",
           link: "https://x.com/EFDevcon/status/2119461867483693314",
           label: "Devcon 8 recap · Mumbai · 2026",
         },
         photos: [
-          { image: "../photos/devcon-crowd.jpg", label: "Devcon 8 · Mumbai · 2026" },
-          { image: "../photos/devcon-main-hall.jpg", label: "Main hall · Devcon 8" },
-          { image: "../photos/devcon-stage.jpg", label: "Devcon 8 · Mumbai · 2026" },
-          { image: "../photos/devcon-keynote.jpg", label: "Main stage · Devcon 8" },
-          { image: "../photos/devcon-open-hardware.jpg", label: "Open Hardware Zone · Devcon 8" },
-          { image: "../photos/devcon-team.jpg", label: "Devcon 8 · Mumbai · 2026" },
-          { image: "../photos/devcon-light-trail.jpg", label: "Devcon 8 · Mumbai · 2026" },
-          { image: "../photos/devcon-supporters.jpg", label: "Supporters wall · Devcon 8" },
-          { image: "../photos/devcon-swag.jpg", label: "Swag station · Devcon 8" },
+          { image: "../photos/small/devcon-crowd.webp", label: "Devcon 8 · Mumbai · 2026" },
+          { image: "../photos/small/devcon-main-hall.webp", label: "Main hall · Devcon 8" },
+          { image: "../photos/small/devcon-stage.webp", label: "Devcon 8 · Mumbai · 2026" },
+          { image: "../photos/small/devcon-keynote.webp", label: "Main stage · Devcon 8" },
+          { image: "../photos/small/devcon-open-hardware.webp", label: "Open Hardware Zone · Devcon 8" },
+          { image: "../photos/small/devcon-team.webp", label: "Devcon 8 · Mumbai · 2026" },
+          { image: "../photos/small/devcon-light-trail.webp", label: "Devcon 8 · Mumbai · 2026" },
+          { image: "../photos/small/devcon-supporters.webp", label: "Supporters wall · Devcon 8" },
+          { image: "../photos/small/devcon-swag.webp", label: "Swag station · Devcon 8" },
         ],
       },
       ethglobal: {
@@ -143,11 +143,11 @@
         // Six photos: they alternate left, right, left, right… beside the video.
         // position: optional, which part of the photo stays in view when it's cropped (CSS object-position).
         photos: [
-          { image: "../photos/devfolio-ethindia-gate.jpg", label: "ETHIndia · Bengaluru", position: "center 72%" },
-          { image: "../photos/devfolio-ethindia-hall.jpg", label: "ETHIndia · Bengaluru" },
+          { image: "../photos/small/devfolio-ethindia-gate.webp", label: "ETHIndia · Bengaluru", position: "center 72%" },
+          { image: "../photos/small/devfolio-ethindia-hall.webp", label: "ETHIndia · Bengaluru" },
           E.india22,
-          { image: "../photos/devfolio-merch.jpg?v=2", label: "Devfolio merch · ETHIndia 2022" },
-          { image: "../photos/devfolio-stage.jpg", label: "ETHIndia · Bengaluru", position: "center 30%" },
+          { image: "../photos/small/devfolio-merch.webp", label: "Devfolio merch · ETHIndia 2022" },
+          { image: "../photos/small/devfolio-stage.webp", label: "ETHIndia · Bengaluru", position: "center 30%" },
           E.india23,
         ],
       },
