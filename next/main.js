@@ -21,7 +21,7 @@
   const tile = (p, i, copy) => `
     <li class="tile" data-i="${i}" style="--r:${p.ratio || 4 / 3}"${copy ? ' aria-hidden="true"' : ""}>
       <a ${p.link ? `href="${esc(p.link)}" target="_blank" rel="noopener"` : ""}${copy ? ' tabindex="-1"' : ""}>
-        ${p.image ? `<img src="${esc(src(p.image))}" alt="${copy ? "" : esc(p.label)}" decoding="async">` : `<div class="ph"></div>`}
+        ${p.image ? `<img src="${esc(src(p.image))}" alt="${copy ? "" : esc(p.label)}" loading="lazy" decoding="async">` : `<div class="ph"></div>`}
         <span>${esc(p.label)}</span>
       </a>
     </li>`;
@@ -29,7 +29,7 @@
   const videoTile = (v) => v.youtube ? `
     <li class="tile video yt">
       <iframe src="https://www.youtube-nocookie.com/embed/${esc(v.youtube)}?autoplay=1&mute=1&loop=1&playlist=${esc(v.youtube)}&controls=0&disablekb=1&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&cc_load_policy=0&enablejsapi=1"
-        title="${esc(v.label)}" allow="autoplay; encrypted-media" tabindex="-1"></iframe>
+        title="${esc(v.label)}" loading="lazy" allow="autoplay; encrypted-media" tabindex="-1"></iframe>
       <div class="cover"></div>
       <button type="button" class="sound">sound on</button>
       ${v.link ? `<a class="watch" href="${esc(v.link)}" target="_blank" rel="noopener">${esc(v.label)} ↗</a>` : ""}
@@ -104,7 +104,21 @@
     btn.textContent = on ? "sound off" : "sound on";
   });
 
+  // Photos are lazy (loading="lazy"), but some browsers only fetch one in the strip once it
+  // is already showing. This starts it a full strip width early so it never drifts in blank.
+  const ahead = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      ahead.unobserve(e.target);
+      e.target.querySelector("img").loading = "eager";
+    }
+  }, { root: strip, rootMargin: "0px 100% 0px 100%" });
+  function loadAhead() {
+    for (const el of track.children) if (el.querySelector("img")) ahead.observe(el);
+  }
+
   function render() {
+    ahead.disconnect();
     if (VIEWS[current].grid) return renderGrid();
     strip.classList.remove("grid");
     const one = photos.map((p, i) => tile(p, i, false)).join("");
@@ -121,6 +135,7 @@
       const copies = Math.max(2, Math.ceil(strip.clientWidth / setW) + 1);
       track.innerHTML = one + Array.from({ length: copies - 1 }, () => photos.map((p, i) => tile(p, i, true)).join("")).join("");
     }
+    loadAhead();
   }
 
   // ---------- Motion ----------
